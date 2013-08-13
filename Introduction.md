@@ -3,9 +3,7 @@ Sarcasm is a framework based on Irony framework (https://irony.codeplex.com/). I
 * Typesafe grammar and typesafe AST building using domain-grammar bindings.
 * Automatic unparse by the general unparser based on the domain bound grammar.
 
-`
-
-var expression = new BnfiTermChoice<Expression>();
+`var expression = new BnfiTermChoice<Expression>();
 var binaryExpression = new BnfiTermRecord<BinaryExpression>();
 var unaryExpression = new BnfiTermRecord<UnaryExpression>();
 var numberLiteral = new BnfiTermRecord<NumberLiteral>();
@@ -24,6 +22,4 @@ binaryExpression.Rule =
     expression.BindTo(binaryExpression, t => t.Term1)
     + binaryOperator.BindTo(binaryExpression, t => t.Op)
     + expression.BindTo(binaryExpression, t => t.Term2)
-    ;
-
-`
+    ;`
