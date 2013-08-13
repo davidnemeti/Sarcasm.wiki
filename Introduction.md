@@ -1,7 +1,11 @@
-Sarcasm is a framework based on Irony framework (https://irony.codeplex.com/). It provides the following features:
-* Indexfree AST building using domain-grammar bindings.
+Sarcasm is a framework based on Irony framework (https://irony.codeplex.com/). Sarcasm provides the following features:
+* Index-free AST building using domain-grammar bindings.
 * Typesafe grammar and typesafe AST building using domain-grammar bindings.
 * Automatic unparse by the general unparser based on the domain bound grammar.
+
+What these concepts means will be detailed later. But first let's see a little "teaser".
+
+Let's define a very simple expression domain just to demonstrate Sarcasm features. This expression domain consists of the following types:
 
 ```
 public abstract class Expression
@@ -13,12 +17,6 @@ public class BinaryExpression : Expression
     public Expression Term1 { get; set; }
     public BinaryOperator Op { get; set; }
     public Expression Term2 { get; set; }
-}
-
-public class UnaryExpression : Expression
-{
-    public UnaryOperator Op { get; set; }
-    public Expression Term { get; set; }
 }
 
 public class NumberLiteral : Expression
@@ -34,6 +32,8 @@ public enum BinaryOperator
     Div
 }
 ```
+
+Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains the domain-grammar binding:
 
 ```
 var expression = new BnfiTermChoice<Expression>();
@@ -66,3 +66,7 @@ binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP;
 numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(numberLiteral, t => t.Value);
 
 ```
+
+Now we have the domain and the grammar as well. Since the grammar contains the domain-grammar binding, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
+
+Irony's parser parses a text
