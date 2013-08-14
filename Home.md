@@ -13,7 +13,7 @@ These features and concepts are going to be detailed later. But first let's see 
 
 ## Example
 ### Domain
-Let's define a very simple expression domain just to demonstrate Sarcasm features. This expression domain consists of the following types:
+Let's define a very simple expression domain just to demonstrate Sarcasm features:
 
 ```
 namespace MyExpression
