@@ -77,13 +77,17 @@ Note that the followings all result in compile time errors:
 
 ```
 binaryExpression.Rule =
-    binaryOperator.BindTo(binaryExpression, t => t.Term1)   // type of binaryOperator (D.BinaryOperator) does not match with the type of D.BinaryExpression.Term1 (D.Expression)
+    // type of binaryOperator (D.BinaryOperator) does not match with the type of D.BinaryExpression.Term1 (D.Expression)
+    binaryOperator.BindTo(binaryExpression, t => t.Term1)
+    
     + binaryOperator.BindTo(binaryExpression, t => t.Op)
     + expression.BindTo(binaryExpression, t => t.Term2)
     ;
 
 binaryExpression.Rule =
-    expression.BindTo(expression, t => t.Term1)             // D.Expression does not have a member with name "Term1"
+    // D.Expression does not have a member with name "Term1"
+    expression.BindTo(expression, t => t.Term1)
+    
     + binaryOperator.BindTo(binaryExpression, t => t.Op)
     + expression.BindTo(binaryExpression, t => t.Term2)
     ;
@@ -91,10 +95,13 @@ binaryExpression.Rule =
 // declaring type of D.BinaryExpression.Term1 (D.BinaryExpression) does not match with the type of numberLiteral (D.NumberLiteral)
 numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(binaryExpression, t => t.Term1);
 
+// NOTE: types of bfnterms at the right side of the rule should be equal to or inherited from D.Expression.
 expression.SetRuleOr(
+    // type of binaryOperator (D.BinaryOperator) does not match with the type of expression (D.Expression)
+    binaryOperator,
+    
     binaryExpression,
     numberLiteral,
-    binaryOperator,     // type of binaryOperator (D.BinaryOperator) does not match with the type of expression (D.Expression), i.e. not equal to and inherited from.
     LEFT_PAREN + expression + RIGHT_PAREN
     );
 ```
