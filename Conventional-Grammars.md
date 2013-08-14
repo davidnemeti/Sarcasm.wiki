@@ -130,13 +130,15 @@ We have to use indices to access child node in the parse tree, altough for a spe
 If we change the rule so that it affects the order of bnfterms, then we also need to change AST builder code. We are not protected from typos either.
 
 ```
+// run time error (index error: ArgumentOutOfRangeException)
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode =
-    new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[5].AstNode, ...    // run time error (index error: ArgumentOutOfRangeException)
+    new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[5].AstNode, ...
 ```
 
 ```
+// run time error when building the AST
 KeyTerm BIN_OP_PREFIX = ToTerm("operator");
-binaryExpression.Rule = expression + BIN_OP_PREFIX + binaryOperator + expression;   // run time error when building the AST
+binaryExpression.Rule = expression + BIN_OP_PREFIX + binaryOperator + expression;
 ```
 
 ### Weak point #2: No Types
@@ -145,10 +147,12 @@ Since we have no types in the grammar, we cannot know that the 0th child node is
 Altough when we build that AST subtree for the 0th child node, e.g. when we created a `D.BinaryExpression` or `D.NumberLiteral` object, then we have its type in our hand, and knew that its type is `D.Expression`. But then we lost its type and now we are dealing with objects in the parse tree, and all we know about them that they types are System.Object.
 
 ```
-new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode, ...       // run time error (type error: InvalidCastException)
+// run time error (type error: InvalidCastException)
+new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode, ...
 ```
 
 ```
+// run time error when building the AST using this as child node (type error: InvalidCastException)
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) =>
-    parseNode.AstNode = D.BinaryOperator.Add);   // run time error when building the AST using this as child node (type error: InvalidCastException)
+    parseNode.AstNode = D.BinaryOperator.Add);
 ```
