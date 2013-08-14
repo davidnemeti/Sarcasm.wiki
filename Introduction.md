@@ -1,7 +1,11 @@
-Sarcasm is a framework based on Irony framework (https://irony.codeplex.com/). Sarcasm provides the following features:
-* Index-free AST building using domain-grammar bindings.
-* Typesafe grammar and typesafe AST building using domain-grammar bindings.
-* Automatic unparse by the general unparser based on the domain bound grammar.
+Sarcasm is an SDK (software development kit) for .NET platform based on Irony SDK (written by Roman Ivantsov; https://irony.codeplex.com/).
+
+Irony provides an easy way to define a grammar in pure C# (or any other .NET language) without using a specific grammar language. Rather than generating a specific parser based on a specific grammar, Irony has a kind of "general parser" which can use any grammar defined in Irony, and parse text which is written in the language specified by the grammar. The implementation of building the AST (abstract syntax tree) can be written in C# (or any other .NET language).
+
+Sarcasm provides the following extra features:
+* Index-free AST building using domain-grammar bindings (so you don't have to deal with parse tree node indexing).
+* Typesafe grammar and typesafe AST building using domain-grammar bindings (so you can work with the proper types in the syntax tree instead of typeless objects).
+* Automatic unparse provided by the general unparser based on the domain bound grammar (so you can also unparse your AST to get a text representation of your structure).
 
 What these concepts means will be detailed later. But first let's see a little "teaser".
 
@@ -29,7 +33,8 @@ public enum BinaryOperator
     Add,
     Sub,
     Mul,
-    Div
+    Div,
+    Pow
 }
 ```
 
@@ -45,6 +50,7 @@ var ADD_OP = TerminalFactoryS.CreateKeyTerm("+", BinaryOperator.Add);
 var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", BinaryOperator.Sub);
 var MUL_OP = TerminalFactoryS.CreateKeyTerm("*", BinaryOperator.Mul);
 var DIV_OP = TerminalFactoryS.CreateKeyTerm("/", BinaryOperator.Div);
+var POW_OP = TerminalFactoryS.CreateKeyTerm("^", DomainDefinitions.BinaryOperator.Pow);
 
 var LEFT_PAREN = TerminalFactoryS.CreateKeyTerm("(");
 var RIGHT_PAREN = TerminalFactoryS.CreateKeyTerm(")");
@@ -61,10 +67,13 @@ binaryExpression.Rule =
     + expression.BindTo(binaryExpression, t => t.Term2)
     ;
 
-binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP;
-
 numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(numberLiteral, t => t.Value);
 
+binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
+
+RegisterOperators(10, ADD_OP, SUB_OP);
+RegisterOperators(20, MUL_OP, DIV_OP);
+RegisterOperators(30, Associativity.Right, POW_OP);
 ```
 
 Now we have the domain and the grammar as well. Since the grammar contains the domain-grammar binding, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
