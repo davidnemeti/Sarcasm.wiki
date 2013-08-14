@@ -1,0 +1,1 @@
+When indexing children in a parse tree, you can accidentally type the wrong index number, and if the grammar changes, you always need to synchronize the AST builder code with the grammar to make sure that they are consistent with each other. This is because of the redundancy of the sytem of the AST builder and the grammar.
