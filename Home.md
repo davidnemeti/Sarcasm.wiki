@@ -9,7 +9,7 @@ Sarcasm (using together with Irony) provides the following extra features:
 - Typesafe grammar and typesafe AST building using domain-grammar bindings (so you can work with the proper types in the syntax tree instead of typeless objects, thus getting compile time errors if you make a mistake).
 - Automatic unparsing provided by the general unparser based on domain bound grammar (so you can also unparse your AST to get a text representation of your structure).
 
-What these concepts means will be detailed later. But first let's see a little "teaser".
+These features and concepts are going to be detailed later. But first let's see a little "teaser".
 
 ## Example
 ### Domain
