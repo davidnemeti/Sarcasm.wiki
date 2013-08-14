@@ -56,29 +56,29 @@ namespace MyExpression
 Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains domain-grammar bindings. Also note that the grammar (terminals and nonterminals) and the domain-grammar bindings are both typesafe.
 
 ```
-using MyExpression.DomainDefinitions;
+using D = MyExpression.DomainDefinitions;
 
 namespace MyExpression
 {
-    public class Grammar : Sarcasm.GrammarAst.Grammar<Expression>
+    public class Grammar : Sarcasm.GrammarAst.Grammar<D.Expression>
     {
         public Grammar()
             : base(new MyExpression.Domain())    // the grammar needs the domain specific settings while building the AST
         {
             // definitions of nonterminals
             
-            var expression = new BnfiTermChoice<Expression>();
-            var binaryExpression = new BnfiTermRecord<BinaryExpression>();
-            var unaryExpression = new BnfiTermRecord<UnaryExpression>();
-            var numberLiteral = new BnfiTermRecord<NumberLiteral>();
+            var expression = new BnfiTermChoice<D.Expression>();
+            var binaryExpression = new BnfiTermRecord<D.BinaryExpression>();
+            var numberLiteral = new BnfiTermRecord<D.NumberLiteral>();
+            var binaryOperator = new BnfiTermChoice<D.BinaryOperator>()
 
             // definitions of terminals
 
-            var ADD_OP = TerminalFactoryS.CreateKeyTerm("+", BinaryOperator.Add);
-            var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", BinaryOperator.Sub);
-            var MUL_OP = TerminalFactoryS.CreateKeyTerm("*", BinaryOperator.Mul);
-            var DIV_OP = TerminalFactoryS.CreateKeyTerm("/", BinaryOperator.Div);
-            var POW_OP = TerminalFactoryS.CreateKeyTerm("^", BinaryOperator.Pow);
+            var ADD_OP = TerminalFactoryS.CreateKeyTerm("+", D.BinaryOperator.Add);
+            var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", D.BinaryOperator.Sub);
+            var MUL_OP = TerminalFactoryS.CreateKeyTerm("*", D.BinaryOperator.Mul);
+            var DIV_OP = TerminalFactoryS.CreateKeyTerm("/", D.BinaryOperator.Div);
+            var POW_OP = TerminalFactoryS.CreateKeyTerm("^", D.BinaryOperator.Pow);
 
             var LEFT_PAREN = TerminalFactoryS.CreateKeyTerm("(");
             var RIGHT_PAREN = TerminalFactoryS.CreateKeyTerm(")");
