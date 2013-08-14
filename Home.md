@@ -5,7 +5,7 @@ Irony provides an easy way to define a grammar in pure C# (or in any other .NET 
 
 ## Sarcasm
 Sarcasm (using together with Irony) provides the following extra features:
-* Index-free AST building using domain-grammar bindings (so you don't have to deal with parse tree node indexing).
+* Index-free AST building using domain-grammar bindings (so you don't have to deal with parse tree child node indexing).
 * Typesafe grammar and typesafe AST building using domain-grammar bindings (so you can work with the proper types in the syntax tree instead of typeless objects).
 * Automatic unparse provided by the general unparser based on domain bound grammar (so you can also unparse your AST to get a text representation of your structure).
 
