@@ -1,3 +1,3 @@
 ## Documentation
 
-- [Introduction](wiki\Introduction)
+- [Introduction](wiki/Introduction)
