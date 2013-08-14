@@ -78,7 +78,7 @@ namespace MyExpression
             var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", BinaryOperator.Sub);
             var MUL_OP = TerminalFactoryS.CreateKeyTerm("*", BinaryOperator.Mul);
             var DIV_OP = TerminalFactoryS.CreateKeyTerm("/", BinaryOperator.Div);
-            var POW_OP = TerminalFactoryS.CreateKeyTerm("^", DomainDefinitions.BinaryOperator.Pow);
+            var POW_OP = TerminalFactoryS.CreateKeyTerm("^", BinaryOperator.Pow);
 
             var LEFT_PAREN = TerminalFactoryS.CreateKeyTerm("(");
             var RIGHT_PAREN = TerminalFactoryS.CreateKeyTerm(")");
