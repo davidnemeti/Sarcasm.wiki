@@ -16,29 +16,39 @@ What these concepts means will be detailed later. But first let's see a little "
 Let's define a very simple expression domain just to demonstrate Sarcasm features. This expression domain consists of the following types:
 
 ```
-public abstract class Expression
+namespace MyExpression
 {
-}
+    // This class represents the domain, specifies its root, and may define domain specific settings.
+    public class Domain : Sarcasm.DomainCore.Domain<Expression> { }
 
-public class BinaryExpression : Expression
-{
-    public Expression Term1 { get; set; }
-    public BinaryOperator Op { get; set; }
-    public Expression Term2 { get; set; }
-}
+    // the following types are the definitions in the domain
+    namespace DomainDefinitions
+    {
+        public abstract class Expression
+        {
+        }
 
-public class NumberLiteral : Expression
-{
-    public decimal Value { get; set; }
-}
+        public class BinaryExpression : Expression
+        {
+            public Expression Term1 { get; set; }
+            public BinaryOperator Op { get; set; }
+            public Expression Term2 { get; set; }
+        }
 
-public enum BinaryOperator
-{
-    Add,
-    Sub,
-    Mul,
-    Div,
-    Pow
+        public class NumberLiteral : Expression
+        {
+            public decimal Value { get; set; }
+        }
+
+        public enum BinaryOperator
+        {
+            Add,
+            Sub,
+            Mul,
+            Div,
+            Pow
+        }
+    }
 }
 ```
 
@@ -46,42 +56,73 @@ public enum BinaryOperator
 Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains the domain-grammar binding:
 
 ```
-var expression = new BnfiTermChoice<Expression>();
-var binaryExpression = new BnfiTermRecord<BinaryExpression>();
-var unaryExpression = new BnfiTermRecord<UnaryExpression>();
-var numberLiteral = new BnfiTermRecord<NumberLiteral>();
+using MyExpression.DomainDefinitions;
 
-var ADD_OP = TerminalFactoryS.CreateKeyTerm("+", BinaryOperator.Add);
-var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", BinaryOperator.Sub);
-var MUL_OP = TerminalFactoryS.CreateKeyTerm("*", BinaryOperator.Mul);
-var DIV_OP = TerminalFactoryS.CreateKeyTerm("/", BinaryOperator.Div);
-var POW_OP = TerminalFactoryS.CreateKeyTerm("^", DomainDefinitions.BinaryOperator.Pow);
+namespace MyExpression
+{
+    public class Grammar : Sarcasm.GrammarAst.Grammar<Expression>
+    {
+        public Grammar()
+            : base(new MyExpression.Domain())    // the grammar needs the domain specific settings while building the AST
+        {
+            var expression = new BnfiTermChoice<Expression>();
+            var binaryExpression = new BnfiTermRecord<BinaryExpression>();
+            var unaryExpression = new BnfiTermRecord<UnaryExpression>();
+            var numberLiteral = new BnfiTermRecord<NumberLiteral>();
 
-var LEFT_PAREN = TerminalFactoryS.CreateKeyTerm("(");
-var RIGHT_PAREN = TerminalFactoryS.CreateKeyTerm(")");
+            var ADD_OP = TerminalFactoryS.CreateKeyTerm("+", BinaryOperator.Add);
+            var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", BinaryOperator.Sub);
+            var MUL_OP = TerminalFactoryS.CreateKeyTerm("*", BinaryOperator.Mul);
+            var DIV_OP = TerminalFactoryS.CreateKeyTerm("/", BinaryOperator.Div);
+            var POW_OP = TerminalFactoryS.CreateKeyTerm("^", DomainDefinitions.BinaryOperator.Pow);
 
-expression.SetRuleOr(
-    binaryExpression,
-    numberLiteral,
-    LEFT_PAREN + expression + RIGHT_PAREN
-    );
+            var LEFT_PAREN = TerminalFactoryS.CreateKeyTerm("(");
+            var RIGHT_PAREN = TerminalFactoryS.CreateKeyTerm(")");
 
-binaryExpression.Rule =
-    expression.BindTo(binaryExpression, t => t.Term1)
-    + binaryOperator.BindTo(binaryExpression, t => t.Op)
-    + expression.BindTo(binaryExpression, t => t.Term2)
-    ;
+            expression.SetRuleOr(
+                binaryExpression,
+                numberLiteral,
+                LEFT_PAREN + expression + RIGHT_PAREN
+                );
 
-numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(numberLiteral, t => t.Value);
+            binaryExpression.Rule =
+                expression.BindTo(binaryExpression, t => t.Term1)
+                + binaryOperator.BindTo(binaryExpression, t => t.Op)
+                + expression.BindTo(binaryExpression, t => t.Term2)
+                ;
 
-binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
+            numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(numberLiteral, t => t.Value);
 
-RegisterOperators(10, ADD_OP, SUB_OP);
-RegisterOperators(20, MUL_OP, DIV_OP);
-RegisterOperators(30, Associativity.Right, POW_OP);
+            binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
+
+            RegisterOperators(10, ADD_OP, SUB_OP);
+            RegisterOperators(20, MUL_OP, DIV_OP);
+            RegisterOperators(30, Associativity.Right, POW_OP);
+        }
+    }
+}
 ```
 
 Now we have the domain and the grammar as well. Since the grammar contains the domain-grammar binding, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
 
 ### Usage
-Irony's parser parses a text
+using MyExpression.DomainDefinitions;
+using Sarcasm.Parsing;
+using Sarcasm.Unparsing;
+
+public static class TestClass
+{
+    public static void Test()
+    {
+        MyExpression.Grammar grammar = new MyExpression.Grammar();
+        
+        MultiParser<Expression> parser = MultiParser.Create(grammar);   // it's using Irony.Parsing.Parser
+        string originalText = "(1 + 2) * 3";
+        ParseTree<Expression> parseTree = parser.Parse(originalText);
+        Expression expression = parseTree.RootAstValue;
+        
+        Unparser unparser = new Unparser(grammar);
+        string unparsedText = unparser.Unparse(expression).AsText(unparser);
+        // unparsedText will contain the string "(1 + 2) * 3"
+    }
+}
