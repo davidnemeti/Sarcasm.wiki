@@ -92,7 +92,8 @@ binaryExpression.Rule =
     + expression.BindTo(binaryExpression, t => t.Term2)
     ;
 
-// declaring type of D.BinaryExpression.Term1 (D.BinaryExpression) does not match with the type of numberLiteral (D.NumberLiteral)
+// declaring type of D.BinaryExpression.Term1 (D.BinaryExpression) does not match with
+// the type of numberLiteral (D.NumberLiteral)
 numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(binaryExpression, t => t.Term1);
 
 // NOTE: types of bfnterms at the right side of the rule should be equal to or inherited from D.Expression.
