@@ -1,7 +1,9 @@
 Sarcasm is an SDK (software development kit) for .NET platform based on Irony SDK (written by Roman Ivantsov; https://irony.codeplex.com/).
 
+# Irony
 Irony provides an easy way to define a grammar in pure C# (or any other .NET language) without using a specific grammar language. Rather than generating a specific parser based on a specific grammar, Irony has a kind of "general parser" which can use any grammar defined in Irony, and parse text which is written in the language specified by the grammar. The implementation of building the AST (abstract syntax tree) can be written in C# (or any other .NET language).
 
+# Sarcasm
 Sarcasm (using together with Irony) provides the following extra features:
 * Index-free AST building using domain-grammar bindings (so you don't have to deal with parse tree node indexing).
 * Typesafe grammar and typesafe AST building using domain-grammar bindings (so you can work with the proper types in the syntax tree instead of typeless objects).
@@ -9,6 +11,7 @@ Sarcasm (using together with Irony) provides the following extra features:
 
 What these concepts means will be detailed later. But first let's see a little "teaser".
 
+# Example
 Let's define a very simple expression domain just to demonstrate Sarcasm features. This expression domain consists of the following types:
 
 ```
