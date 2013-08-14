@@ -106,6 +106,9 @@ namespace MyExpression
 Now we have the domain and the grammar as well. Since the grammar contains the domain-grammar binding, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
 
 ### Usage
+Now let's use what we have, and parse a simple expression from text, then unparse it back to text:
+
+```
 using MyExpression.DomainDefinitions;
 using Sarcasm.Parsing;
 using Sarcasm.Unparsing;
@@ -126,3 +129,4 @@ public static class TestClass
         // unparsedText will contain the string "(1 + 2) * 3"
     }
 }
+```
