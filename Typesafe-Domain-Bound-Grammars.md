@@ -99,4 +99,4 @@ expression.SetRuleOr(
     );
 ```
 
-So we added typesafety as well. Now we have to talk about the certain types of bnfterms is Sarcasm, which has been deliberetaly avoided in order to concentrate on the main goals. If you are interested, continue with [[Certain Kinds of BnfTerms in Sarcasm]].
+So we added typesafety as well. Now we have to talk about the certain types of bnfterms is Sarcasm, which has been deliberetaly avoided in order to concentrate on the main goals. If you are interested, continue with [[BnfTerms in Sarcasm]].
