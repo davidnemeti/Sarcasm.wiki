@@ -134,6 +134,23 @@ public static class TestClass
         ParseTree<Expression> parseTree = parser.Parse(originalText);
 
         Expression expression = parseTree.RootAstValue;     // we have our expression
+        /*
+         * expression's structure is the following:
+         * 
+         * BinaryExpression(
+         *     Op:  BinaryOperator.Mul
+         *     Term1:
+         *         BinaryExpression(
+         *             Op:  BinaryOperator.Add
+         *             Term1:
+         *                 NumberLiteral(value: 1)
+         *             Term2:
+         *                 NumberLiteral(value: 2)
+         *         )
+         *     Term2:
+         *         NumberLiteral(value: 3)
+         * )
+         * */
         
         Unparser unparser = new Unparser(grammar);
         string unparsedText = unparser.Unparse(expression).AsText(unparser);
