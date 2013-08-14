@@ -46,8 +46,9 @@ namespace MyExpression
 
             // syntax rules
 
-            // types of bfnterms at the right side of this rule should be equal to or inherited from the type of expression (D.Expression).
-            // due to C# language limitations the SetRuleOr method must be used instead of the Rule property in order to support inheritance.
+            // Types of bfnterms at the right side of this rule should be equal to or inherited from
+            // the type of expression (D.Expression). Due to C# language limitations the SetRuleOr method
+            // must be used instead of the Rule property in order to support inheritance.
             expression.SetRuleOr(
                 binaryExpression,
                 numberLiteral,
