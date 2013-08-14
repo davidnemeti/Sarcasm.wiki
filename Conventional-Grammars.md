@@ -10,13 +10,13 @@ using Irony;
 using Irony.Ast;
 using Irony.Parsing;
 
-using D = MiniPL.DomainDefinitions;
+using D = MyExpression.DomainDefinitions;
 
 namespace MyExpression
 {
-    public class Grammar : Irony.Parsing.Grammar
+    public class ConventionalGrammar : Irony.Parsing.Grammar
     {
-        public Grammar()
+        public ConventionalGrammar()
         {
             // definitions of terminals
 
@@ -156,3 +156,5 @@ new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) =>
     parseNode.AstNode = D.BinaryOperator.Add);
 ```
+
+To see how Sarcasm can eliminate these weak points, continue with [[Typeless Domain Bound Grammars]].

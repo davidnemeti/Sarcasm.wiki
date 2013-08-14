@@ -1,13 +1,13 @@
 Sarcasm (by Dávid Németi) is an SDK (software development kit) for .NET platform based on Irony SDK (by Roman Ivantsov; https://irony.codeplex.com/).
 
 ## Irony
-Irony provides an easy way to define a grammar in pure C# (or in any other .NET language) without using a specific grammar meta-language. Rather than generating a specific parser based on a specific grammar, Irony has some kind of "general parser" which can use any grammar defined in Irony, and parse text which is written in the language specified by the grammar. The implementation of building the AST (abstract syntax tree) can be written in C# (or in any other .NET language) as well.
+Irony provides an easy way to *define grammars* in pure C# (or in any other .NET language) without using a specific grammar meta-language. Rather than generating a specific parser based on a specific grammar, Irony has some kind of *general parser* which can use any grammar defined in Irony, and parse text which is written in the language specified by the grammar. The implementation of *AST building* (abstract syntax tree) can be written in C# (or in any other .NET language) as well.
 
 ## Sarcasm
 Sarcasm (using together with Irony) provides the following extra features:
-- Index-free AST building using domain-grammar bindings (so you don't have to deal with parse tree child node indexing).
-- Typesafe grammar and typesafe AST building using domain-grammar bindings (so you can work with the proper types in the syntax tree instead of typeless objects, thus getting compile time errors if you make a mistake).
-- Automatic unparsing provided by the general unparser based on domain bound grammar (so you can also unparse your AST to get a text representation of your structure).
+- *Index-free* AST building using domain-grammar bindings (so you don't have to deal with parse tree child node indexing).
+- *Typesafe* grammar and typesafe AST building using domain-grammar bindings (so you can work with the proper types in the syntax tree instead of typeless objects, thus getting compile time errors if you make a mistake).
+- Automatic *unparsing* provided by the general unparser based on domain bound grammar (so you can also unparse your AST to get a text representation of your structure).
 
 These features and concepts are going to be detailed later. But first let's see a little "teaser" about what you can do with using Sarcasm:
 
@@ -53,7 +53,7 @@ namespace MyExpression
 ```
 
 ### Grammar
-Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains domain-grammar bindings. Also note that the grammar (terminals and nonterminals) and the domain-grammar bindings are both typesafe.
+Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains *domain-grammar bindings*. Also note that the grammar (terminals and nonterminals) and the domain-grammar bindings are both typesafe.
 
 ```
 using D = MyExpression.DomainDefinitions;
@@ -65,12 +65,14 @@ namespace MyExpression
         public Grammar()
             : base(new MyExpression.Domain())    // the grammar needs the domain specific settings while building the AST
         {
+            var TerminalFactoryS = new TerminalFactoryS(this);
+
             // definitions of nonterminals
             
             var expression = new BnfiTermChoice<D.Expression>();
             var binaryExpression = new BnfiTermRecord<D.BinaryExpression>();
             var numberLiteral = new BnfiTermRecord<D.NumberLiteral>();
-            var binaryOperator = new BnfiTermChoice<D.BinaryOperator>()
+            var binaryOperator = new BnfiTermChoice<D.BinaryOperator>();
 
             // definitions of terminals
 
@@ -113,7 +115,7 @@ namespace MyExpression
 
 Now we have the domain and the grammar too. Since the grammar contains the domain-grammar bindings, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
 
-Since we don't need to work with a typeless parse tree, don't need to index its child nodes and retrieve the AST values they hold, our code is much less error prone than by using a conventional grammar with a seperate AST builder. With typesafe domain-grammar bindings index-errors will disappear, and type errors will emerge at compile time instead of run time.
+Since we don't need to work with a typeless parse tree, don't need to index its child nodes and retrieve the AST values they hold, our code is *much less error-prone* than by using a conventional grammar with a seperate AST builder. With typesafe domain-grammar bindings index-errors will disappear, and type errors will emerge at *compile time* instead of *run time*.
 
 ### Usage
 Now let's use what we have, and parse a simple expression from text, then unparse it back to text:
@@ -160,3 +162,5 @@ public static class TestClass
 ```
 
 Note that our grammar, our parser and our parse tree (i.e. the AST value inside the parse tree root node) are all typesafe.
+
+If you would like to read more, continue with [[Conventional Grammars]].
