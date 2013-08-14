@@ -1,4 +1,7 @@
 ## Documentation
 
 - [[Introduction]]
-- [[Conventional Grammars: The Irony Way]]
+- [[Conventional Grammars]]
+- [[Typeless Domain Bound Grammars]]
+- [[Typesafe Domain Bound Grammars]]
+- [[Bnfterms in Sarcasm]]
