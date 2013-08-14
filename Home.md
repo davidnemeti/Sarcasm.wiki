@@ -113,7 +113,7 @@ namespace MyExpression
 
 Now we have the domain and the grammar too. Since the grammar contains the domain-grammar bindings, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
 
-Since we don't need to work with a typeless parse tree, don't need to index its child nodes and retrieve the AST value they hold, our code is much less error prone than by using a conventional grammar. With typesafe domain-grammar bindings indexing errors will disappear, and type errors will emerge at compile time instead of run time.
+Since we don't need to work with a typeless parse tree, don't need to index its child nodes and retrieve the AST values they hold, our code is much less error prone than by using a conventional grammar with a seperate AST builder. With typesafe domain-grammar bindings index-errors will disappear, and type errors will emerge at compile time instead of run time.
 
 ### Usage
 Now let's use what we have, and parse a simple expression from text, then unparse it back to text:
