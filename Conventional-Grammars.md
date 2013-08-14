@@ -57,10 +57,18 @@ namespace MyExpression
             MarkTransient(expression);
 
             var binaryExpression = new NonTerminal("binaryExpression",
-                (context, parseNode) => parseNode.AstNode = new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode, Op = (D.BinaryOperator)parseNode.ChildNodes[1].AstNode, Term2 = (D.Expression)parseNode.ChildNodes[2].AstNode });
+                (context, parseNode) => parseNode.AstNode = new D.BinaryExpression()
+                    {
+                        Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode,
+                        Op = (D.BinaryOperator)parseNode.ChildNodes[1].AstNode,
+                        Term2 = (D.Expression)parseNode.ChildNodes[2].AstNode
+                    }
+                );
 
             var numberLiteral = new NonTerminal("numberLiteral",
-                (context, parseNode) => parseNode.AstNode = new D.NumberLiteral() { Value = (decimal)parseNode.ChildNodes[0].AstNode });
+                (context, parseNode) => parseNode.AstNode = new D.NumberLiteral()
+                    { Value = (decimal)parseNode.ChildNodes[0].AstNode }
+                );
 
             var binaryOperator = new NonTerminal("binaryOperator",
                 (context, parseNode) => parseNode.AstNode = GetBinaryOperator(parseNode.ChildNodes[0]));
@@ -79,7 +87,8 @@ namespace MyExpression
                 + expression
                 ;
 
-            numberLiteral.Rule = new Irony.Parsing.NumberLiteral("numberLiteral", NumberOptions.Default, (context, parseNode) => parseNode.AstNode = (decimal)parseNode.Token.Value);
+            numberLiteral.Rule = new Irony.Parsing.NumberLiteral("numberLiteral", NumberOptions.Default,
+                (context, parseNode) => parseNode.AstNode = (decimal)parseNode.Token.Value);
 
             binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
 
@@ -111,7 +120,8 @@ The parser, when parses an expression followed by a binary operator followed by 
 Let's see the AST builder code:
 
 ```
-var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode = new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode, ...
+var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode =
+    new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode, ...
 ```
 
 ### Weak point #1: Indices
@@ -120,7 +130,8 @@ We have to use indices to access child node in the parse tree, altough for a spe
 If we change the rule so that it affects the order of bnfterms, then we also need to change AST builder code. We are not protected from typos either.
 
 ```
-var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode = new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[5].AstNode, ...    // run time error (index error: ArgumentOutOfRangeException)
+var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode =
+    new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[5].AstNode, ...    // run time error (index error: ArgumentOutOfRangeException)
 ```
 
 ```
@@ -138,5 +149,6 @@ new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode
 ```
 
 ```
-var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode = D.BinaryOperator.Add);   // run time error when building the AST using this as child node (type error: InvalidCastException)
+var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) =>
+    parseNode.AstNode = D.BinaryOperator.Add);   // run time error when building the AST using this as child node (type error: InvalidCastException)
 ```
