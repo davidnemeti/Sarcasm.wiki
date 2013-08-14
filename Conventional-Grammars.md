@@ -97,6 +97,7 @@ namespace MyExpression
 
 Note that when defining your terminals and nonterminals (in Irony they are called bnfterms altogether) you have to implement the AST builder code as well (if you want to build an AST, of course).
 
+## Weak points
 Now there are two main weak points here. Let's take binaryExpression for example:
 
 ```
@@ -110,15 +111,32 @@ The parser, when parses an expression followed by a binary operator followed by 
 Let's see the AST builder code:
 
 ```
-new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode, ...
+var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode = new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode, ...
 ```
 
 ### Weak point #1: Indices
-We have to use indices to access child node in the parse tree, altough for a specific nonterminal the location of the child nodes in the parse tree has been already specified by the rule of this nonterminal.
+We have to use indices to access child node in the parse tree, altough for a specific nonterminal the location of the child nodes in the parse tree has been already specified by the rule of this nonterminal. So we assume that the expression that will be the value of Term1 is located at the 0th child node.
 
-We assume that the expression that will be the value of Term1 is located at the 0th child node. If we change the rule so that it affects the order of bnfterms, then we also need to change AST builder code. We are not protected from typos either.
+If we change the rule so that it affects the order of bnfterms, then we also need to change AST builder code. We are not protected from typos either.
+
+```
+var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode = new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[5].AstNode, ...    // run time error (index error: ArgumentOutOfRangeException)
+```
+
+```
+KeyTerm BIN_OP_PREFIX = ToTerm("operator");
+binaryExpression.Rule = expression + BIN_OP_PREFIX + binaryOperator + expression;   // run time error when building the AST
+```
 
 ### Weak point #2: No Types
 Since we have no types in the grammar, we cannot know that the 0th child node is an expression, so we have to assume it and cast it to D.Expression.
 
 Altough when we build that AST subtree for the 0th child node, e.g. when we created a `D.BinaryExpression` or `D.NumberLiteral` object, then we have its type in our hand, and knew that its type is `D.Expression`. But then we lost its type and now we are dealing with objects in the parse tree, and all we know about them that they types are System.Object.
+
+```
+new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode, ...       // run time error (type error: InvalidCastException)
+```
+
+```
+var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode = D.BinaryOperator.Add);   // run time error when building the AST using this as child node (type error: InvalidCastException)
+```
