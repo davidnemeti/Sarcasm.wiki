@@ -141,18 +141,18 @@ KeyTerm BIN_OP_PREFIX = ToTerm("operator");
 binaryExpression.Rule = expression + BIN_OP_PREFIX + binaryOperator + expression;
 ```
 
-### Weak point #2: No Types
-Since we have no types in the grammar, we cannot know that the 0th child node is an expression, so we have to assume it and cast it to D.Expression.
+### Weak point #2: No Domain Types
+Since we have no domain types in the grammar, we cannot know that the 0th child node is an expression, so we have to assume it and cast it to D.Expression.
 
 Altough when we build that AST subtree for the 0th child node, e.g. when we created a `D.BinaryExpression` or `D.NumberLiteral` object, then we have its type in our hand, and knew that its type is `D.Expression`. But then we lost its type and now we are dealing with objects in the parse tree, and all we know about them that they types are System.Object.
 
 ```
-// run time error (type error: InvalidCastException)
+// run time error (domain type error: InvalidCastException)
 new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode, ...
 ```
 
 ```
-// run time error when building the AST using this as child node (type error: InvalidCastException)
+// run time error when building the AST using this as child node (domain type error: InvalidCastException)
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) =>
     parseNode.AstNode = D.BinaryOperator.Add);
 ```

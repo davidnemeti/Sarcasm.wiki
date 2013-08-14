@@ -1,6 +1,12 @@
 Now that we have eliminated the indices, let's try to make our grammar typesafe. To do that we introduce concept of *typesafe domain-grammar binding*.
 
-A **typesafe domain-grammar binding** is a domain-grammar binding which is typesafe. It assures that the type of the bound bnfterm matches the type of the member it is bound to, and assures that the result of the binding is inside the righ side of the rule of such a bnfterm which bnfterm's type matches the declaring type of the bound member.
+But before we do that, to avoid confusion we have to clarify the difference between the bnfterm's type and the bnfterm's domain type.
+
+The **bnfterm's type** is simply its conventional type, which is a subclass of the Irony.Parsing.BnfTerm class.
+
+The **bnfterm's domain type** is only valid for those bnfterms which types implement the IBnfiTerm interface. In this case the domain type of a bnfterm means the type of the AST value its AST builder creates.
+
+A **typesafe domain-grammar binding** is a domain-grammar binding which is typesafe. It assures that the domain type of the bound bnfterm matches the type of the member it is bound to, and assures that the result of the binding is inside the righ side of the rule of such a bnfterm which domain type matches the declaring type of the bound member.
 
 A grammar is a **typesafe domain-bound grammar** if it uses typesafe domain-grammar bindings.
 
@@ -79,7 +85,7 @@ Note that the followings all result in compile time errors:
 
 ```
 binaryExpression.Rule =
-    // type of binaryOperator (D.BinaryOperator) does not match with the type of D.BinaryExpression.Term1 (D.Expression)
+    // domain type of binaryOperator (D.BinaryOperator) does not match with the type of D.BinaryExpression.Term1 (D.Expression)
     binaryOperator.BindTo(binaryExpression, t => t.Term1)
     
     + binaryOperator.BindTo(binaryExpression, t => t.Op)
@@ -95,11 +101,11 @@ binaryExpression.Rule =
     ;
 
 // declaring type of D.BinaryExpression.Term1 (D.BinaryExpression) does not match with
-// the type of numberLiteral (D.NumberLiteral)
+// the domain type of numberLiteral (D.NumberLiteral)
 numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(binaryExpression, t => t.Term1);
 
 expression.SetRuleOr(
-    // type of binaryOperator (D.BinaryOperator) does not match with the type of expression (D.Expression)
+    // domain type of binaryOperator (D.BinaryOperator) does not match with the domain type of expression (D.Expression)
     binaryOperator,
     
     binaryExpression,
@@ -108,4 +114,4 @@ expression.SetRuleOr(
     );
 ```
 
-So we added typesafety as well. Now we have to talk about the certain types of bnfterms is Sarcasm, which has been deliberetaly avoided in order to concentrate on the main goals. If you are interested, continue with [[BnfTerms in Sarcasm]].
+So we added typesafety as well. It's time to go into details about the certain bnfterm types in Sarcasm, which has been deliberetaly avoided in this documentation until now in order to concentrate on the main goals. If you are interested, continue with [[BnfTerms in Sarcasm]].
