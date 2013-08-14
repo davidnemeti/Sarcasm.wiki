@@ -12,6 +12,7 @@ Sarcasm (using together with Irony) provides the following extra features:
 What these concepts means will be detailed later. But first let's see a little "teaser".
 
 ## Example
+### Domain
 Let's define a very simple expression domain just to demonstrate Sarcasm features. This expression domain consists of the following types:
 
 ```
@@ -41,6 +42,7 @@ public enum BinaryOperator
 }
 ```
 
+### Grammar
 Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains the domain-grammar binding:
 
 ```
@@ -81,4 +83,5 @@ RegisterOperators(30, Associativity.Right, POW_OP);
 
 Now we have the domain and the grammar as well. Since the grammar contains the domain-grammar binding, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
 
+### Usage
 Irony's parser parses a text
