@@ -53,7 +53,7 @@ namespace MyExpression
 ```
 
 ### Grammar
-Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains the domain-grammar binding:
+Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains the domain-grammar binding. Also note that the grammar (terminals and nonterminals) and the domain-grammar binding are both typesafe.
 
 ```
 using MyExpression.DomainDefinitions;
@@ -130,3 +130,5 @@ public static class TestClass
     }
 }
 ```
+
+Note that our grammar
