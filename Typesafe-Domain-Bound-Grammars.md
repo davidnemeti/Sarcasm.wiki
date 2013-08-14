@@ -46,7 +46,8 @@ namespace MyExpression
 
             // syntax rules
 
-            // due to C# language limitations the SetRuleOr method must be used instead of the Rule property
+            // types of bfnterms at the right side of this rule should be equal to or inherited from the type of expression (D.Expression).
+            // due to C# language limitations the SetRuleOr method must be used instead of the Rule property in order to support inheritance.
             expression.SetRuleOr(
                 binaryExpression,
                 numberLiteral,
@@ -96,7 +97,6 @@ binaryExpression.Rule =
 // the type of numberLiteral (D.NumberLiteral)
 numberLiteral.Rule = TerminalFactoryS.CreateNumberLiteral().BindTo(binaryExpression, t => t.Term1);
 
-// NOTE: types of bfnterms at the right side of the rule should be equal to or inherited from D.Expression.
 expression.SetRuleOr(
     // type of binaryOperator (D.BinaryOperator) does not match with the type of expression (D.Expression)
     binaryOperator,
