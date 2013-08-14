@@ -65,10 +65,14 @@ namespace MyExpression
         public Grammar()
             : base(new MyExpression.Domain())    // the grammar needs the domain specific settings while building the AST
         {
+            // definitions of nonterminals
+            
             var expression = new BnfiTermChoice<Expression>();
             var binaryExpression = new BnfiTermRecord<BinaryExpression>();
             var unaryExpression = new BnfiTermRecord<UnaryExpression>();
             var numberLiteral = new BnfiTermRecord<NumberLiteral>();
+
+            // definitions of terminals
 
             var ADD_OP = TerminalFactoryS.CreateKeyTerm("+", BinaryOperator.Add);
             var SUB_OP = TerminalFactoryS.CreateKeyTerm("-", BinaryOperator.Sub);
@@ -79,6 +83,8 @@ namespace MyExpression
             var LEFT_PAREN = TerminalFactoryS.CreateKeyTerm("(");
             var RIGHT_PAREN = TerminalFactoryS.CreateKeyTerm(")");
 
+            // syntax rules
+            
             expression.SetRuleOr(
                 binaryExpression,
                 numberLiteral,
@@ -95,6 +101,8 @@ namespace MyExpression
 
             binaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
 
+            // operator precedences and associativities
+            
             RegisterOperators(10, ADD_OP, SUB_OP);
             RegisterOperators(20, MUL_OP, DIV_OP);
             RegisterOperators(30, Associativity.Right, POW_OP);
