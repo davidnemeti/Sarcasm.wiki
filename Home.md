@@ -132,7 +132,8 @@ public static class TestClass
         MultiParser<Expression> parser = MultiParser.Create(grammar);   // it's using Irony.Parsing.Parser
         string originalText = "(1 + 2) * 3";
         ParseTree<Expression> parseTree = parser.Parse(originalText);
-        Expression expression = parseTree.RootAstValue;
+
+        Expression expression = parseTree.RootAstValue;     // we have our expression
         
         Unparser unparser = new Unparser(grammar);
         string unparsedText = unparser.Unparse(expression).AsText(unparser);
