@@ -105,6 +105,10 @@ namespace MyExpression
 
 Now we have the domain and the grammar as well. Since the grammar contains the domain-grammar binding, it has all the information how to build the AST (Abstract Syntax Tree), so we don't need to implement a separate AST builder.
 
+Since we don't need to work with a typeless parse tree, don't need to index its child nodes and retrieve the AST value they hold, our code is much less error prone than by using a conventional grammar.
+
+When indexing children in a parse tree, you can accidentally type the wrong index number, and if the grammar changes, you always need to synchronize the AST builder code with the grammar to make sure that they are consistent with each other. This is because of the redundancy of the sytem of the AST builder and the grammar.
+
 ### Usage
 Now let's use what we have, and parse a simple expression from text, then unparse it back to text:
 
@@ -131,4 +135,4 @@ public static class TestClass
 }
 ```
 
-Note that our grammar
+Note that our grammar, our parser and our parse tree (i.e. the AST value inside the parse tree root node) are all typesafe.
