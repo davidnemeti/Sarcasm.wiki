@@ -89,7 +89,7 @@ Note, that the domain type of the bnfterms at the right side of the rule (i.e. t
 ## BnfTermCollection
 This should be used when you have to deal with a list of items. Note, that the domain type (the type of the collection) must have a public parameterless constructor, and must implement ICollection<T> interface, where T is the domain type of the items in the collection. There is no restrictions for the domain type of the items.
 
-##Example
+### Example
 
 ```
 var Statements = new BnfiTermCollection<List<D.Statement>, D.Statement>();
@@ -98,7 +98,7 @@ Statements.Rule = Statement.PlusList();   // one or more statements
 Statements.Rule = Statement.StarList();   // zero or more statements
 ```
 
-##Example 2
+### Example 2
 
 ```
 var Arguments = new BnfiTermCollection<List<D.Argument>, D.Argument>();
@@ -107,7 +107,7 @@ Arguments.Rule = Argument.PlusList(COMMA);   // one or more arguments separated 
 Arguments.Rule = Argument.StarList(COMMA);   // zero or more arguments separated by commas
 ```
 
-##Example 3
+### Example 3
 Most of the time you might not want to define a separate BnfiTermCollection variable. If you don't need it, you don't have to, so you can handle collections in a more concise way:
 
 ```
@@ -135,7 +135,7 @@ BnfTermConversion is used in the following situations:
 - when you have to "introduce" an Irony-bnfterm (typically a terminal (literal, identifier)) into Sarcasm's world
 - when you have to convert a Sarcasm-bnfterm into another Sarcasm-bnfterm, which cannot be solved by using any other domain-grammar bindings.
 
-## Example
+### Example
 Bind a specific keyterm to a certain domain value:
 
 ```
@@ -155,7 +155,7 @@ There is a shortcut for this, so you can write this too:
 BnfiTermConversion<DE.BinaryOperator> ADD_OP = TerminalFactoryS.CreateKeyTerm("+", DE.BinaryOperator.Add);
 ```
 
-## Example 2
+### Example 2
 Introduce an Irony-terminal into Sarcasm's world:
 
 ```
@@ -168,7 +168,7 @@ There is a shortcut for this, so you can write this too:
 BnfiTermConversion<string> IDENTIFIER = TerminalFactoryS.CreateIdentifier();
 ```
 
-## Example 3
+### Example 3
 Convert a Sarcasm-bnfterm into another Sarcasm-bnfterm:
 
 ```
@@ -183,7 +183,7 @@ We have to use BnfiTermConversion here instead of BnfiTermRecord, because NameRe
 NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), NoUnparseByInverse<NameRef, string>());
 ```
 
-## Example 4
+### Example 4
 Convert a Sarcasm-bnfterm into another Sarcasm-bnfterm:
 
 ```
