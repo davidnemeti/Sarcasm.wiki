@@ -6,6 +6,7 @@
 - [[Typesafe Domain Bound Grammars]]
 - [[Domain Grammar Bindings]]
 - [[Unparser]]
-  - [[Decorations]]
   - [[Formatters]]
+  - [[Decorations]]
+  - [[Laziness]]
   - [[Parallelism]]

@@ -1,1 +1,239 @@
 In order to provide typeless and typesafe domain-grammar bindings, Sarcasm has some extra bnfterms types in addition to those in Irony (BnfTerm is a common base class for NonTerminal and Terminal in Irony). These bnfterm types should be used if one would like to use the domain-grammar bindings.
+
+Each Sarcasm-bnfterm has a typesafe and a typeless version as well. We only discuss the typesafe version here.
+
+## BnfTermRecord
+One of the most frequently used bnfterms in Sarcasm. By using it you can simply associate domain properties/fields to grammar entities. Note, that the domain type must have a public parameterless constructor and public properties/fields.
+
+### Example
+```
+var While = new BnfiTermRecord<D.While>();
+
+While.Rule =
+    WHILE
+    + LEFT_PAREN
+    + Expression.BindTo(While, t => t.Condition)
+    + RIGHT_PAREN
+    + DO
+    + Statement.BindTo(While, t => t.Body)
+    ;
+```
+
+In this rule we bind Expression bnfterm to D.While.Condition property, and Statement to D.While.Body. Of course, the domain type of the bound bnfterm and the property it's bound to should match.
+
+### Example 2
+```
+var BinaryExpression = new BnfiTermRecord<DE.BinaryExpression>();
+
+BinaryExpression.Rule =
+    Expression.BindTo(BinaryExpression, t => t.Term1)
+    + BinaryOperator.BindTo(BinaryExpression, t => t.Op)
+    + Expression.BindTo(BinaryExpression, t => t.Term2)
+    ;
+```
+
+In this rule we bind the first Expression bnfterm to D.BinaryExpression.Term1 property, BinaryOperator to D.BinaryExpression.Op and the second Expression to D.BinaryExpression.Term2. Of course, the domain type of the bound bnfterm and the property it's bound to should match.
+
+### Example 3
+Of course, you can use the "logical or" operator if needed:
+
+```
+var If = new BnfiTermRecord<D.If>();
+
+If.Rule =
+    IF
+    + LEFT_PAREN
+    + Expression.BindTo(If, t => t.Condition)
+    + RIGHT_PAREN
+    + THEN
+    + Statement.BindTo(If, t => t.Body)
+    |
+    IF
+    + LEFT_PAREN
+    + Expression.BindTo(If, t => t.Condition)
+    + RIGHT_PAREN
+    + THEN
+    + Statement.BindTo(If, t => t.Body)
+    + ELSE
+    + Statement.BindTo(If, t => t.ElseBody)
+    ;
+```
+
+## BnfTermChoice
+This should be used when you just have to "fork" your grammar rule. This is the case e.g. when in your domain you have a common abstract base class and its derived classes, or an enum type with enum values.
+
+### Example
+```
+var BinaryOperator = new BnfiTermChoice<DE.BinaryOperator>();
+
+BinaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
+```
+Note, that the domain type of the bnfterms at the right side of the rule (i.e. the domain type of ADD_OP, etc.) has to match the domain type of BinaryOperator.
+
+### Example 2
+```
+var Expression = new BnfiTermChoice<DE.Expression>();
+
+Expression.SetRuleOr(
+    BinaryExpression,
+    UnaryExpression,
+    NumberLiteral,
+    LEFT_PAREN + Expression + RIGHT_PAREN
+    );
+```
+
+Note, that due to C# language rules, unfortunately you cannot use the "logical or" operator in the typesafe binding case, so you have to use the SetRuleOr method.
+
+Note, that the domain type of the bnfterms at the right side of the rule (i.e. the domain type of BinaryExpression, etc.) has to match the domain type of Expression, or has to be a descendant of the domain type of Expression.
+
+## BnfTermCollection
+This should be used when you have to deal with a list of items. Note, that the domain type (the type of the collection) must have a public parameterless constructor, and must implement ICollection<T> interface, where T is the domain type of the items in the collection. There is no restrictions for the domain type of the items.
+
+##Example
+
+```
+var Statements = new BnfiTermCollection<List<D.Statement>, D.Statement>();
+
+Statements.Rule = Statement.PlusList();   // one or more statements
+Statements.Rule = Statement.StarList();   // zero or more statements
+```
+
+##Example 2
+
+```
+var Arguments = new BnfiTermCollection<List<D.Argument>, D.Argument>();
+
+Arguments.Rule = Argument.PlusList(COMMA);   // one or more arguments separated by commas
+Arguments.Rule = Argument.StarList(COMMA);   // zero or more arguments separated by commas
+```
+
+##Example 3
+Most of the time you might not want to define a separate BnfiTermCollection variable. If you don't need it, you don't have to, so you can handle collections in a more concise way:
+
+```
+FunctionCall.Rule =
+    FunctionReference.BindTo(FunctionCall, t => t.FunctionReference)
+    + LEFT_PAREN
+    + Argument.StarList(COMMA).BindTo(FunctionCall, t => t.Arguments)
+    + RIGHT_PAREN
+    ;
+```
+
+Note, that we didn't have to deal with domain types here, StarList/PlusList methods take care of it all: the domain type of Argument is D.Argument, so we have it already, and StarList/PlusList methods create bnfterm with type BnfiTermCollection<List<TItem>, TItem> by default if generic type parameters are not specified.
+
+## BnfTermKeyTerm
+This just a simple keyterm terminal type derived from Irony's KeyTerm. (It is needed to be used instead of Irony's KeyTerm due to the implementation of Sarcasm's type system.)
+
+### Example
+```
+BnfiTermKeyTerm __ADD_OP = ToTerm("+");
+```
+
+## BnfTermConversion
+BnfTermConversion is used in the following situations:
+- when you have to "introduce" a vale for a Sarcasm-keyterm
+- when you have to "introduce" an Irony-bnfterm (typically a terminal (literal, identifier)) into Sarcasm's world
+- when you have to convert a Sarcasm-bnfterm into another Sarcasm-bnfterm, which cannot be solved by using any other domain-grammar bindings.
+
+## Example
+Bind a specific keyterm to a certain domain value:
+
+```
+BnfiTermKeyTerm __ADD_OP = ToTerm("+");
+BnfiTermConversion<DE.BinaryOperator> ADD_OP = __ADD_OP.IntroValue(DE.BinaryOperator.Add);
+```
+
+Of course, you do not have to define a separate variable for the actual keyterm, so you can write this:
+
+```
+BnfiTermConversion<DE.BinaryOperator> ADD_OP = ToTerm("+").IntroValue(DE.BinaryOperator.Add);
+```
+
+There is a shortcut for this, so you can write this too:
+
+```
+BnfiTermConversion<DE.BinaryOperator> ADD_OP = TerminalFactoryS.CreateKeyTerm("+", DE.BinaryOperator.Add);
+```
+
+## Example 2
+Introduce an Irony-terminal into Sarcasm's world:
+
+```
+BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroIdentifier();
+```
+
+There is a shortcut for this, so you can write this too:
+
+```
+BnfiTermConversion<string> IDENTIFIER = TerminalFactoryS.CreateIdentifier();
+```
+
+## Example 3
+Convert a Sarcasm-bnfterm into another Sarcasm-bnfterm:
+
+```
+var NameRef = new BnfiTermConversion<NameRef>();
+
+NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), _nameRef => _nameRef.Value);
+```
+
+We have to use BnfiTermConversion here instead of BnfiTermRecord, because NameRef does not have a public parameterless constructor. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
+
+```
+NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), NoUnparseByInverse<NameRef, string>());
+```
+
+## Example 4
+Convert a Sarcasm-bnfterm into another Sarcasm-bnfterm:
+
+```
+var NamespaceName = new BnfiTermConversion<NameRef>();
+
+NamespaceName.Rule =
+    IDENTIFIER
+    .PlusList(DOT)
+    .ConvertValue(
+        _identifiers => new NameRef(string.Join(DOT.Text, _identifiers)),
+        _nameRef => _nameRef.Value.Split(new string[] { DOT.Text }, StringSplitOptions.None)
+    );
+```
+
+We have to use BnfiTermConversion here instead of BnfiTermRecord, because in NameRef we do not want to store a list of identifiers (list of strings), but we want to store it in a single string with dot characters as separators. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
+
+```
+NamespaceName.Rule =
+    IDENTIFIER
+    .PlusList(DOT)
+    .ConvertValue(
+        _identifiers => new NameRef(string.Join(DOT.Text, _identifiers)),
+        NoUnparseByInverse<NameRef, IEnumerable<string>>()
+    );
+```
+
+## QRef and QVal
+These are not types, but methods with BnfTermConversion as return type.
+
+QRef and QVal (for reference domain type and for value domain type, respectively) in Sarcasm are the equivalent methods for the Q method in Irony. Q means that its argument bnfterm is optional (the same as the "?" operator in regular expressions).
+
+### Example
+If you want to be more concise when defining the grammar rule for your "if" you can write:
+
+```
+var If = new BnfiTermRecord<D.If>();
+
+If.Rule =
+    IF
+    + LEFT_PAREN
+    + Expression.BindTo(If, t => t.Condition)
+    + RIGHT_PAREN
+    + THEN
+    + Statement.BindTo(If, t => t.Body)
+    + (ELSE + Statement).QRef().BindTo(If, t => t.ElseBody)
+    ;
+```
+
+## BnfTermConstant
+
+## BnfTermCopy
+
+## BnfTermNoAst
