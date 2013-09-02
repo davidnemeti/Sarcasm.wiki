@@ -3,7 +3,13 @@ In order to provide typeless and typesafe domain-grammar bindings, Sarcasm has s
 Each Sarcasm-bnfterm has a typesafe and a typeless version as well. We only discuss the typesafe version here.
 
 ## BnfTermRecord
-One of the most frequently used bnfterms in Sarcasm. By using it you can simply associate domain properties/fields to grammar entities. Note, that the domain type must have a public parameterless constructor and public properties/fields.
+One of the most frequently used bnfterms in Sarcasm. By using it you can simply bind domain properties/fields to grammar entities.
+
+### Restrictions
+The domain type must have a public parameterless constructor, the bound fields should be public, and the bound properties should have public getters and public setters.
+
+### Type Safety
+The domain type of the bound bnfterm and the type of the property/field it's bound to should match.
 
 ### Example
 ```
@@ -19,7 +25,7 @@ While.Rule =
     ;
 ```
 
-In this rule we bind Expression bnfterm to D.While.Condition property, and Statement to D.While.Body. Of course, the domain type of the bound bnfterm and the property it's bound to should match.
+In this rule we bind Expression bnfterm to D.While.Condition property, and Statement to D.While.Body.
 
 ### Example 2
 ```
@@ -32,7 +38,7 @@ BinaryExpression.Rule =
     ;
 ```
 
-In this rule we bind the first Expression bnfterm to D.BinaryExpression.Term1 property, BinaryOperator to D.BinaryExpression.Op and the second Expression to D.BinaryExpression.Term2. Of course, the domain type of the bound bnfterm and the property it's bound to should match.
+In this rule we bind the first Expression bnfterm to D.BinaryExpression.Term1 property, BinaryOperator to D.BinaryExpression.Op and the second Expression to D.BinaryExpression.Term2.
 
 ### Example 3
 Of course, you can use the "logical or" operator if needed:
@@ -62,13 +68,15 @@ If.Rule =
 ## BnfTermChoice
 This should be used when you just have to "fork" your grammar rule. This is the case e.g. when in your domain you have a common abstract base class and its derived classes, or an enum type with enum values.
 
+### Type Safety
+The domain type of the bnfterms at the right side of the rule has to match the domain type of the BnfTermChoice, or has to be a descendant of the domain type of BnfTermChoice.
+
 ### Example
 ```
 var BinaryOperator = new BnfiTermChoice<DE.BinaryOperator>();
 
 BinaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
 ```
-Note, that the domain type of the bnfterms at the right side of the rule (i.e. the domain type of ADD_OP, etc.) has to match the domain type of BinaryOperator.
 
 ### Example 2
 ```
@@ -84,10 +92,14 @@ Expression.SetRuleOr(
 
 Note, that due to C# language rules, unfortunately you cannot use the "logical or" operator in the typesafe binding case, so you have to use the SetRuleOr method.
 
-Note, that the domain type of the bnfterms at the right side of the rule (i.e. the domain type of BinaryExpression, etc.) has to match the domain type of Expression, or has to be a descendant of the domain type of Expression.
-
 ## BnfTermCollection
-This should be used when you have to deal with a list of items. Note, that the domain type (the type of the collection) must have a public parameterless constructor, and must implement ICollection<T> interface, where T is the domain type of the items in the collection. There is no restrictions for the domain type of the items.
+This should be used when you have to deal with a list of items.
+
+### Restrictions
+The domain type (the type of the collection) must have a public parameterless constructor, and must implement ICollection<T> interface, where T is the domain type of the items in the collection. There is no restrictions for the domain type of the items.
+
+### Type Safety
+It transforms typesafe items into a typesafe collection.
 
 ### Example
 
@@ -135,6 +147,10 @@ BnfTermConversion is used in the following situations:
 - when you have to "introduce" an Irony-bnfterm (typically a terminal (literal, identifier)) into Sarcasm's world
 - when you have to convert a Sarcasm-bnfterm into another Sarcasm-bnfterm, which cannot be solved by using any other domain-grammar bindings.
 
+### Type Safety
+When introducing a typeless bnfterm into Sarcasm's world as a typesafe bnfterm with domain type T, the conversion function converts from object to T.
+When converting a typesafe bnfterm with domain type T1 to a typesafe bnfterm with domain type T2, the conversion function converts from T1 to T2.
+
 ### Example
 Bind a specific keyterm to a certain domain value:
 
@@ -159,10 +175,20 @@ BnfiTermConversion<DE.BinaryOperator> ADD_OP = TerminalFactoryS.CreateKeyTerm("+
 Introduce an Irony-terminal into Sarcasm's world:
 
 ```
-BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroIdentifier();
+BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroValue<string>(
+    (context, parseNode) => (string)parseNode.FindToken().Value,
+    IdentityFunction,
+    astForChild: false
+    );
 ```
 
 There is a shortcut for this, so you can write this too:
+
+```
+BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroIdentifier();
+```
+
+Or this:
 
 ```
 BnfiTermConversion<string> IDENTIFIER = TerminalFactoryS.CreateIdentifier();
@@ -233,7 +259,96 @@ If.Rule =
 ```
 
 ## BnfTermConstant
+This is the equivalent of Irony's ConstantTerminal. This represents a set of constants as a set of (text,value) pairs.
+
+### Type Safety
+The type of the constant values should match the domain type of the BnfTermConstant.
+
+### Example
+```
+var BOOL_CONSTANT = new BnfiTermConstant<bool>()
+{
+    { "True", true },
+    { "False", false }
+};
+```
 
 ## BnfTermCopy
+It has two roles. The first role is when you just want to use an extra bnfterm in your grammar just for the sake of abstraction, or to discriminate it from the original bnfterm because you want to refer to it in the unparser's formatter. The second role is when you want to copy an already bound BnfiTermRecord with domain type TBase into a BnfiTermRecord with domain type TDescendant, where TBase is a base class for TDescendant.
+
+### Example
+First role:
+
+```
+var Key = new BnfiTermCopy<string>();
+
+Key.Rule = STRING;
+```
+
+### Example 2
+Second role: let's say that instead of this "If" representation in the domain:
+
+```
+public class If : Statement
+{
+    public DE.Expression Condition { get; set; }
+    public Statement Body { get; set; }
+    [Optional]
+    public Statement ElseBody { get; set; }
+}
+```
+
+we have this one:
+
+```
+public class If : Statement
+{
+    public DE.Expression Condition { get; set; }
+    public Statement Body { get; set; }
+}
+
+public class IfElse : If
+{
+    public Statement ElseBody { get; set; }
+}
+```
+
+Then instead of this grammar rule:
+
+```
+var If = new BnfiTermRecord<D.If>();
+
+If.Rule =
+    IF
+    + LEFT_PAREN
+    + Expression.BindTo(If, t => t.Condition)
+    + RIGHT_PAREN
+    + THEN
+    + Statement.BindTo(If, t => t.Body)
+    + (ELSE + Statement).QRef().BindTo(If, t => t.ElseBody)
+    ;
+```
+
+we have these ones:
+
+```
+var If = new BnfiTermRecord<D.If>();
+var IfElse = new BnfiTermRecord<D.IfElse>();
+
+If.Rule =
+    IF
+    + LEFT_PAREN
+    + Expression.BindTo(If, t => t.Condition)
+    + RIGHT_PAREN
+    + THEN
+    + Statement.BindTo(If, t => t.Body)
+    ;
+
+IfElse.Rule =
+    If.Copy(IfElse)
+    + ELSE
+    + Statement.BindTo(IfElse, t => t.ElseBody)
+    ;
+```
 
 ## BnfTermNoAst
