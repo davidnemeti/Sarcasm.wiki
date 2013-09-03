@@ -2,7 +2,7 @@ In order to provide typeless and typesafe domain-grammar bindings, Sarcasm has s
 
 Each Sarcasm-bnfterm has a typesafe and a typeless version as well. We only discuss the typesafe version here.
 
-## BnfTermRecord
+## BnfiTermRecord
 One of the most frequently used bnfterms in Sarcasm. By using it you can simply bind domain properties/fields to grammar entities.
 
 ### Restrictions
@@ -65,7 +65,7 @@ If.Rule =
     ;
 ```
 
-## BnfTermChoice
+## BnfiTermChoice
 This should be used when you just have to "fork" your grammar rule. This is the case e.g. when in your domain you have a common abstract base class and its derived classes, or an enum type with enum values.
 
 ### Type Safety
@@ -92,7 +92,7 @@ Expression.SetRuleOr(
 
 Note, that due to C# language rules, unfortunately you cannot use the "logical or" operator in the typesafe binding case, so you have to use the SetRuleOr method.
 
-## BnfTermCollection
+## BnfiTermCollection
 This should be used when you have to deal with a list of items.
 
 ### Restrictions
@@ -133,7 +133,7 @@ FunctionCall.Rule =
 
 Note, that we didn't have to deal with domain types here, StarList/PlusList methods take care of it all: the domain type of Argument is D.Argument, so we have it already, and StarList/PlusList methods create bnfterm with type BnfiTermCollection<List<TItem>, TItem> by default if generic type parameters are not specified.
 
-## BnfTermKeyTerm
+## BnfiTermKeyTerm
 This just a simple keyterm terminal type derived from Irony's KeyTerm. (It is needed to be used instead of Irony's KeyTerm due to the implementation of Sarcasm's type system.)
 
 ### Example
@@ -141,7 +141,7 @@ This just a simple keyterm terminal type derived from Irony's KeyTerm. (It is ne
 BnfiTermKeyTerm __ADD_OP = ToTerm("+");
 ```
 
-## BnfTermConversion
+## BnfiTermConversion
 BnfTermConversion is used in the following situations:
 - when you have to "introduce" a vale for a Sarcasm-keyterm
 - when you have to "introduce" an Irony-bnfterm (typically a terminal (literal, identifier)) into Sarcasm's world
@@ -258,7 +258,7 @@ If.Rule =
     ;
 ```
 
-## BnfTermConstant
+## BnfiTermConstant
 This is the equivalent of Irony's ConstantTerminal. This represents a set of constants as a set of (text,value) pairs.
 
 ### Type Safety
@@ -273,7 +273,7 @@ var BOOL_CONSTANT = new BnfiTermConstant<bool>()
 };
 ```
 
-## BnfTermCopy
+## BnfiTermCopy
 It has two roles. The first role is when you just want to use an extra bnfterm in your grammar just for the sake of abstraction, or to discriminate it from the original bnfterm because you want to refer to it in the unparser's formatter. The second role is when you want to copy an already bound BnfiTermRecord with domain type TBase into a BnfiTermRecord with domain type TDescendant, where TBase is a base class for TDescendant.
 
 ### Example
@@ -351,4 +351,62 @@ IfElse.Rule =
     ;
 ```
 
-## BnfTermNoAst
+## BnfiTermNoAst
+It is used when we want to use a bnfterm in a grammar rule which bnfterm we want to produce no AST. To tell Sarcasm's typesystem that it is okay to use it, you should wrap it in a BnfiTermNoAst.
+
+Usually you do not need to use this.
+
+### Example
+If, for some reason, you cannot use Sarcasm's BnfiTermKeyTerm:
+
+```
+var Return = new BnfiTermRecord<D.Return>();
+BnfiTermKeyTerm RETURN = TerminalFactoryS.CreateKeyTerm("return");
+
+Return.Rule =
+    RETURN
+    + Expression.BindTo(Return, t => t.Value)
+    ;
+```
+
+but you have a Irony's KeyTerm instead, then you can write this:
+
+```
+var Return = new BnfiTermRecord<D.Return>();
+KeyTerm RETURN = ToTerm("return");
+
+Return.Rule =
+    RETURN.NoAst()
+    + Expression.BindTo(Return, t => t.Value)
+    ;
+```
+
+### Example 2
+
+If you want to throw away the AST of some bnfterms, you just need the bnfterms to be there in your grammar rule, then you can write this:
+
+```
+var Return = new BnfiTermRecord<D.Return>();
+BnfiTermKeyTerm RETURN = TerminalFactoryS.CreateKeyTerm("return");
+
+Return.Rule =
+    RETURN
+    + Expression.BindTo(Return, t => t.Value)
+    + Expression.NoAst(() => new DE.NumberLiteral(3.14))    // parse an expression but abandon it
+    ;
+```
+
+Note, that due to the fact that there is no AST for the parsed abandoned expression, you need to provide some kind of "default value" for the unparser. Here it is a number literal with the value 3.14.
+
+If you do not want to deal with the unparser, you can write this:
+
+```
+var Return = new BnfiTermRecord<D.Return>();
+BnfiTermKeyTerm RETURN = TerminalFactoryS.CreateKeyTerm("return");
+
+Return.Rule =
+    RETURN
+    + Expression.BindTo(Return, t => t.Value)
+    + Expression.NoAst(NoUnparseByInverseCreatorFromNoAst<DE.Expression>())     // parse an expression but abandon it
+    ;
+```
