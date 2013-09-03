@@ -415,6 +415,6 @@ Return.Rule =
     ;
 ```
 
-We have finished the discussion of the grammar and the AST building. You can find a complete, working example, please see the [MiniPL example](../Sarcasm/MiniPL/MiniPL) inside the MiniPL project. You can find there a MiniPL domain, and two grammars for it: GrammarC and GrammarP, which are C-like and Pascal-like grammars for MiniPL domain, respectively.
+We have finished the discussion of the grammar and the AST building. You can find a complete, working example, please see the [MiniPL example](../MiniPL/MiniPL) inside the MiniPL project. You can find there a MiniPL domain, and two grammars for it: GrammarC and GrammarP, which are C-like and Pascal-like grammars for MiniPL domain, respectively.
 
 If you are interested in Sarcasm's general unparser, continue with [[Unparser]].
