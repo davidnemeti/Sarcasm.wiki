@@ -1,4 +1,4 @@
-To fully understand what is Sarcasm and its domain-grammar bindings good for, first we have to examine how conventional grammars and ast builders work.
+To fully understand what is Sarcasm, its typesafe grammars and its domain-grammar bindings good for, first we have to examine how conventional grammars and AST builders work.
 
 We are going to use the same simple expression domain as in the introduction, so we are not going to repeat it here.
 
@@ -125,7 +125,7 @@ var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) 
 ```
 
 ### Weak point #1: Indices
-We have to use indices to access child node in the parse tree, altough for a specific nonterminal the location of the child nodes in the parse tree has been already specified by the rule of this nonterminal. So we assume that the expression that will be the value of Term1 is located at the 0th child node.
+We have to use indices to access child node in the parse tree, although for a specific nonterminal the location of the child nodes in the parse tree has been already specified by the rule of this nonterminal. So we assume that the expression that will be the value of Term1 is located at the 0th child node.
 
 If we change the rule so that it affects the order of bnfterms, then we also need to change AST builder code. We are not protected from typos either.
 
@@ -144,7 +144,7 @@ binaryExpression.Rule = expression + BIN_OP_PREFIX + binaryOperator + expression
 ### Weak point #2: No Domain Types
 Since we have no domain types in the grammar, we cannot know that the 0th child node is an expression, so we have to assume it and cast it to D.Expression.
 
-Altough when we build that AST subtree for the 0th child node, e.g. when we created a `D.BinaryExpression` or `D.NumberLiteral` object, then we have its type in our hand, and knew that its type is `D.Expression`. But then we lost its type and now we are dealing with objects in the parse tree, and all we know about them that they types are System.Object.
+Although when we build that AST subtree for the 0th child node, e.g. when we created a `D.BinaryExpression` or `D.NumberLiteral` object, then we have its type in our hand, and knew that its type is `D.Expression`. But then we lost its type and now we are dealing with objects in the parse tree, and all we know about them that they types are System.Object.
 
 ```
 // run time error (domain type error: InvalidCastException)
@@ -157,4 +157,4 @@ var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) 
     parseNode.AstNode = D.BinaryOperator.Add);
 ```
 
-To see how Sarcasm can eliminate these weak points, continue with [[Typeless Domain Bound Grammars]].
+To see how Sarcasm can eliminate these weak points, continue with [[Domain Bound Grammars]].

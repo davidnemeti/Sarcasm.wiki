@@ -4,11 +4,7 @@ A specific **domain-grammar binding** is a bidirectional relationship between a 
 
 A grammar is a **domain-bound grammar** if it uses domain-grammar bindings.
 
-A **typeless domain-grammar binding** is a domain-grammar binding which only focuses on the binding and is not typesafe.
-
-A grammar is a **typeless domain-bound grammar** if it uses typeless domain-grammar bindings.
-
-Here is the improved version of the conventional grammar, which is now a typeless domain-bound grammar using Sarcasm typeless domain-grammar bindings:
+Here is the improved version of the conventional grammar, which is now a domain-bound grammar using Sarcasm domain-grammar bindings:
 
 ```
 using System;
@@ -76,6 +72,6 @@ namespace MyExpression
 }
 ```
 
-Now, we don't need to use indices during AST building, in fact we don't need to write a separate AST building code at all, since the domain-grammar bindings take care of it. The domain-grammar bindings have been weaved into the grammar, and they determine which bnfterms' AST values go into which domain members.
+Now, we don't need to use indices during AST building, in fact we don't need to write a separate AST building code at all, since the domain-grammar bindings take care of it. The domain-grammar bindings have been "weaved" into the grammar, and they determine which bnfterms' AST values go into which domain members.
 
-So we have eliminated the indices, but our grammar is still not typesafe yet. To see how Sarcasm can add typesafety, continue with [[Typesafe Domain Bound Grammars]].
+So we have eliminated the indices, but our grammar is still not typesafe yet. To see how Sarcasm can add typesafety, continue with [[Typesafe Grammars]].

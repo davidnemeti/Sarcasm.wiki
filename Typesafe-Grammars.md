@@ -1,14 +1,14 @@
-Now that we have eliminated the indices, let's try to make our grammar typesafe. To do that we introduce concept of *typesafe domain-grammar binding*.
+Now that we have eliminated the indices, let's try to make our grammar typesafe. To do that we have to use the generic, typesafe version of Sarcasm's bnfterms. These bnfterms have the *domain type* as generic parameter.
 
-But before we do that, to avoid confusion we have to clarify the difference between the bnfterm's type and the bnfterm's domain type.
+So let's define *bnfterm's domain type*, and to avoid confusion we also have to clarify the difference between the bnfterm's type and the bnfterm's domain type.
 
 The **bnfterm's type** is simply its conventional type, which is a subclass of the Irony.Parsing.BnfTerm class.
 
-The **bnfterm's domain type** is only valid for those bnfterms which types implement the IBnfiTerm interface. In this case the domain type of a bnfterm means the type of the AST value its AST builder creates.
+The **bnfterm's domain type** is only valid for those bnfterms which types implement Sarcasm's IBnfiTerm interface. In this case the domain type of a bnfterm means the type of the AST value its AST builder creates.
 
-A **typesafe domain-grammar binding** is a domain-grammar binding which is typesafe. It assures that the domain type of the bound bnfterm matches the type of the member it is bound to, and assures that the result of the binding is inside the righ side of the rule of such a bnfterm which domain type matches the declaring type of the bound member.
+A domain-grammar binding has a *declaring type*, a *member type* and a *value type* as generic parameters. The *value type* is the domain type of the bound bnfterm, the *member type* is the type of the member (property or field) in the domain to which the bnfterm is bound to, and the *declaring type* is the type of the declaring type of the member in the domain.
 
-A grammar is a **typesafe domain-bound grammar** if it uses typesafe domain-grammar bindings.
+When a domain-grammar binding is typesafe, it assures that the value type matches the member type (or the value type is derived from the member type), and assures that the declaring type matches the domain type of the bnfterm at the left side of the grammar rule (see examples for better understanding).
 
 Here is the improved version of the typeless domain-bound grammar, which is now a typesafe domain-bound grammar using Sarcasm typesafe domain-grammar bindings:
 
@@ -81,7 +81,7 @@ namespace MyExpression
 }
 ```
 
-Note that the followings all result in compile time errors:
+Note that due to the typesafety the followings all result in compile time errors:
 
 ```
 binaryExpression.Rule =
@@ -114,4 +114,4 @@ expression.SetRuleOr(
     );
 ```
 
-So we added typesafety as well. It's time to go into details about the certain bnfterm types in Sarcasm, which has been deliberetaly avoided in this documentation until now in order to concentrate on the main goals. If you are interested, continue with [[BnfTerms in Sarcasm]].
+So we added typesafety as well. It's time to go into details about the certain bnfterm types in Sarcasm, which has been deliberately avoided in this documentation until now in order to concentrate on the main goals. If you are interested, continue with [[BnfTerms in Sarcasm]].

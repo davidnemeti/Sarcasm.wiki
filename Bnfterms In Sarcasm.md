@@ -1,15 +1,17 @@
-In order to provide typeless and typesafe domain-grammar bindings, Sarcasm has some extra bnfterms types in addition to those in Irony (BnfTerm is a common base class for NonTerminal and Terminal in Irony). These bnfterm types should be used if one would like to use the domain-grammar bindings.
+In order to provide domain-grammar bindings, typesafe grammars and automatic unparsing, Sarcasm has some extra bnfterm types in addition to those in Irony (BnfTerm is a common base class for NonTerminal and Terminal in Irony). These bnfterm types should be used if one would like to use Sarcasm's features.
 
-Each Sarcasm-bnfterm has a typesafe and a typeless version as well. We only discuss the typesafe version here.
+Each Sarcasm-bnfterm has a typesafe and a typeless version as well. The typesafe version are the generic types with the domain type as generic parameters, while the typeless version are non-generic types with a `TL` suffix. (e.g. BnfiTermRecord<TD> is the typesafe version, BnfiTermRecordTL is the typeless version; BnfiTermRecord is their base class, and should not be used)
+
+For the sake of brevity we only discuss the typesafe versions here.
 
 ## BnfiTermRecord
-One of the most frequently used bnfterms in Sarcasm. By using it you can simply bind domain properties/fields to grammar entities.
+One of the most frequently used bnfterms in Sarcasm. Inside the grammar rule of a BnfiTermRecord you can use the powerful domain-grammar bindings (`BindTo` methods).
 
 ### Restrictions
 The domain type must have a public parameterless constructor, the bound fields should be public, and the bound properties should have public getters and public setters.
 
 ### Type Safety
-The domain type of the bound bnfterm and the type of the property/field it's bound to should match.
+In the domain-grammar bindings the value type matches the member type (or the value type is derived from the member type), and the declaring type matches the domain type of the bnfterm at the left side of the grammar rule.
 
 ### Example
 ```
@@ -143,16 +145,16 @@ BnfiTermKeyTerm __ADD_OP = ToTerm("+");
 
 ## BnfiTermConversion
 BnfTermConversion is used in the following situations:
-- when you have to "introduce" a vale for a Sarcasm-keyterm
-- when you have to "introduce" an Irony-bnfterm (typically a terminal (literal, identifier)) into Sarcasm's world
-- when you have to convert a Sarcasm-bnfterm into another Sarcasm-bnfterm, which cannot be solved by using any other domain-grammar bindings.
+- when you have to *introduce* a value for a Sarcasm-keyterm
+- when you have to *introduce* an Irony-bnfterm (typically a terminal (literal, identifier)) into Sarcasm's world
+- when you have to *convert* a Sarcasm-bnfterm into another Sarcasm-bnfterm, which cannot be solved by using any other bnfterm types.
 
 ### Type Safety
 When introducing a typeless bnfterm into Sarcasm's world as a typesafe bnfterm with domain type T, the conversion function converts from object to T.
 When converting a typesafe bnfterm with domain type T1 to a typesafe bnfterm with domain type T2, the conversion function converts from T1 to T2.
 
 ### Example
-Bind a specific keyterm to a certain domain value:
+Introduce a specific domain value for a specific keyterm:
 
 ```
 BnfiTermKeyTerm __ADD_OP = ToTerm("+");
@@ -352,9 +354,9 @@ IfElse.Rule =
 ```
 
 ## BnfiTermNoAst
-It is used when we want to use a bnfterm in a grammar rule which bnfterm we want to produce no AST. To tell Sarcasm's typesystem that it is okay to use it, you should wrap it in a BnfiTermNoAst.
+It is used when we want to use a bnfterm in a grammar rule, but we want to produce no AST for it. To tell Sarcasm's type system that it is okay to use it, you should wrap it in a BnfiTermNoAst.
 
-Usually you do not need to use this.
+Note, that usually you do not need to use this type of bnfterm.
 
 ### Example
 If, for some reason, you cannot use Sarcasm's BnfiTermKeyTerm:
@@ -383,7 +385,7 @@ Return.Rule =
 
 ### Example 2
 
-If you want to throw away the AST of some bnfterms, you just need the bnfterms to be there in your grammar rule, then you can write this:
+If you want to throw away the AST of some bnfterms, and you just need the bnfterms to be there in your grammar rule for proper parsing, then you can write this:
 
 ```
 var Return = new BnfiTermRecord<D.Return>();
@@ -396,7 +398,9 @@ Return.Rule =
     ;
 ```
 
-Note, that due to the fact that there is no AST for the parsed abandoned expression, you need to provide some kind of "default value" for the unparser. Here it is a number literal with the value 3.14.
+You can parse e.g. `"return 1 2"`, and the resulting AST will be only `D.Return(DE.NumberLiteral(value: 1))`, while expression `2` will be abandoned. After unparsing `D.Return(DE.NumberLiteral(value: 1))` you will get the string `"return 1 3.14"`.
+
+Note, that due to the fact that there is no AST for the parsed abandoned expression, you need to provide some kind of "default value" for the unparser. Here, it is a number literal with the value 3.14.
 
 If you do not want to deal with the unparser, you can write this:
 
@@ -410,3 +414,5 @@ Return.Rule =
     + Expression.NoAst(NoUnparseByInverseCreatorFromNoAst<DE.Expression>())     // parse an expression but abandon it
     ;
 ```
+
+We have finished the discussion of the grammar and the AST building. If you are interested in Sarcasm's general unparser, continue with [[Unparser]].

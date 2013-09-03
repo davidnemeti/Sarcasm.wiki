@@ -4,7 +4,7 @@
 - [[Conventional Grammars]]
 - [[Typeless Domain Bound Grammars]]
 - [[Typesafe Domain Bound Grammars]]
-- [[Domain Grammar Bindings]]
+- [[Bnfterms In Sarcasm]]
 - [[Unparser]]
   - [[Formatters]]
   - [[Decorations]]
