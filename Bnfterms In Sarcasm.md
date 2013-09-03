@@ -241,10 +241,10 @@ NamespaceName.Rule =
 ## QRef and QVal
 These are not types, but methods with BnfTermConversion as return type.
 
-QRef and QVal (for reference domain type and for value domain type, respectively) in Sarcasm are the equivalent methods for the Q method in Irony. Q means that its argument bnfterm is optional (the same as the "?" operator in regular expressions).
+QRef and QVal (for reference domain type and for value domain type, respectively) in Sarcasm are the equivalent methods for the Q method in Irony. Q means that its argument bnfterm is optional (the same as the `?` operator in regular expressions).
 
 ### Example
-If you want to be more concise when defining the grammar rule for your "if" you can write:
+If you want to be more concise when defining the grammar rule for your `if` you can write:
 
 ```
 var If = new BnfiTermRecord<D.If>();
@@ -288,7 +288,7 @@ Key.Rule = STRING;
 ```
 
 ### Example 2
-Second role: let's say that instead of this "If" representation in the domain:
+Second role: let's say that instead of this `if` representation in the domain:
 
 ```
 public class If : Statement
@@ -400,7 +400,7 @@ Return.Rule =
 
 You can parse e.g. `"return 1 2"`, and the resulting AST will be only `D.Return(DE.NumberLiteral(value: 1))`, while expression `2` will be abandoned. After unparsing `D.Return(DE.NumberLiteral(value: 1))` you will get the string `"return 1 3.14"`.
 
-Note, that due to the fact that there is no AST for the parsed abandoned expression, you need to provide some kind of "default value" for the unparser. Here, it is a number literal with the value 3.14.
+Note, that due to the fact that there is no AST for the parsed abandoned expression, you need to provide some kind of "default value" for the unparser. Here, it is a number literal with the value `3.14`.
 
 If you do not want to deal with the unparser, you can write this:
 
