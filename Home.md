@@ -2,8 +2,8 @@
 
 - [[Introduction]]
 - [[Conventional Grammars]]
-- [[Typeless Domain Bound Grammars]]
-- [[Typesafe Domain Bound Grammars]]
+- [[Domain Bound Grammars]]
+- [[Typesafe Grammars]]
 - [[Bnfterms In Sarcasm]]
 - [[Unparser]]
   - [[Formatters]]
