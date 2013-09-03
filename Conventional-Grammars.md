@@ -1,4 +1,4 @@
-To fully understand what is Sarcasm, its typesafe grammars and its domain-grammar bindings good for, first we have to examine how conventional grammars and AST builders work.
+To fully understand what is Sarcasm, its typesafe grammars and its domain-grammar bindings good for, first we have to examine how conventional grammars and AST builders work in Irony.
 
 We are going to use the same simple expression domain as in the introduction, so we are not going to repeat it here.
 

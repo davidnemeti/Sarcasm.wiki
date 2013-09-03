@@ -1,6 +1,6 @@
-Now that we see what the weak points of the conventional grammar, let's try to eliminate the first weak point: indices. To do that we introduce the concept of *domain-grammar bindings*.
+Now that we see what the weak points of the conventional grammars defined in Irony, let's try to eliminate the first weak point: indices. To do that we introduce the concept of *domain-grammar bindings*.
 
-A specific **domain-grammar binding** is a bidirectional relationship between a specific bnfterm and a specific member (field or property) of a domain type.
+A specific **domain-grammar binding** is a bidirectional relationship between a specific bnfterm and a specific member (field or property) of a domain type. 
 
 A grammar is a **domain-bound grammar** if it uses domain-grammar bindings.
 

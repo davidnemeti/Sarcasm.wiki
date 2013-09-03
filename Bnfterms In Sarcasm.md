@@ -8,7 +8,7 @@ For the sake of brevity we only discuss the typesafe versions here.
 One of the most frequently used bnfterms in Sarcasm. Inside the grammar rule of a BnfiTermRecord you can use the powerful domain-grammar bindings (`BindTo` methods).
 
 ### Restrictions
-The domain type must have a public parameterless constructor, the bound fields should be public, and the bound properties should have public getters and public setters.
+The domain type must have a public parameterless constructor, the bound fields should be public, and the bound members should have public getters and public setters.
 
 ### Type Safety
 In the domain-grammar bindings the value type matches the member type (or the value type is derived from the member type), and the declaring type matches the domain type of the bnfterm at the left side of the grammar rule.
