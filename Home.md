@@ -8,5 +8,5 @@
 - [[Unparser]]
   - [[Formatters]]
   - [[Decorations]]
-  - [[Laziness]]
+  - [[Lazy Evaluation]]
   - [[Parallelism]]
