@@ -1,11 +1,11 @@
-In order to provide domain-grammar bindings, typesafe grammars and automatic unparsing, Sarcasm has some extra bnfterm types in addition to those in Irony (BnfTerm is a common base class for NonTerminal and Terminal in Irony). These bnfterm types should be used if one would like to use Sarcasm's features.
+In order to provide domain-grammar bindings, typesafe grammars and automatic unparsing, Sarcasm has some extra bnfterm types in addition to those in Irony (`BnfTerm` is a common base class for `NonTerminal` and `Terminal` in Irony). These bnfterm types should be used if one would like to use Sarcasm's features.
 
-Each Sarcasm-bnfterm has a typesafe and a typeless version as well. The typesafe version are the generic types with the domain type as generic parameters, while the typeless version are non-generic types with a `TL` suffix. (e.g. `BnfiTermRecord<TD>` is the typesafe version, BnfiTermRecordTL is the typeless version; BnfiTermRecord is their base class, and should not be used)
+Each Sarcasm-bnfterm has a typesafe and a typeless version as well. The typesafe version are the generic types with the domain type as generic parameters, while the typeless version are non-generic types with a `TL` suffix. (e.g. `BnfiTermRecord<TD>` is the typesafe version, `BnfiTermRecordTL` is the typeless version; `BnfiTermRecord` is their base class, and should not be used)
 
 For the sake of brevity we only discuss the typesafe versions here.
 
 ## BnfiTermRecord
-One of the most frequently used bnfterms in Sarcasm. Inside the grammar rule of a BnfiTermRecord you can use the powerful domain-grammar bindings (`BindTo` methods).
+One of the most frequently used bnfterms in Sarcasm. Inside the grammar rule of a `BnfiTermRecord` you can use the powerful domain-grammar bindings (`BindTo` methods).
 
 ### Restrictions
 The domain type must have a public parameterless constructor, the bound fields should be public, and the bound members should have public getters and public setters.
@@ -27,7 +27,7 @@ While.Rule =
     ;
 ```
 
-In this rule we bind Expression bnfterm to D.While.Condition property, and Statement to D.While.Body.
+In this rule we bind `Expression` bnfterm to `D.While.Condition` property, and `Statement` to `D.While.Body`.
 
 ### Example 2
 ```
@@ -40,10 +40,10 @@ BinaryExpression.Rule =
     ;
 ```
 
-In this rule we bind the first Expression bnfterm to D.BinaryExpression.Term1 property, BinaryOperator to D.BinaryExpression.Op and the second Expression to D.BinaryExpression.Term2.
+In this rule we bind the first `Expression` bnfterm to `D.BinaryExpression.Term1` property, `BinaryOperator` to `D.BinaryExpression.Op` and the second `Expression` to `D.BinaryExpression.Term2`.
 
 ### Example 3
-Of course, you can use the "logical or" operator if needed:
+Of course, you can use the "logical or" (`|`) operator if needed:
 
 ```
 var If = new BnfiTermRecord<D.If>();
@@ -71,7 +71,7 @@ If.Rule =
 This should be used when you just have to "fork" your grammar rule. This is the case e.g. when in your domain you have a common abstract base class and its derived classes, or an enum type with enum values.
 
 ### Type Safety
-The domain type of the bnfterms at the right side of the rule has to match the domain type of the BnfTermChoice, or has to be a descendant of the domain type of BnfTermChoice.
+The domain type of the bnfterms at the right side of the rule has to match the domain type of the `BnfTermChoice`, or has to be a descendant of the domain type of `BnfTermChoice`.
 
 ### Example
 ```
@@ -92,7 +92,7 @@ Expression.SetRuleOr(
     );
 ```
 
-Note, that due to C# language rules, unfortunately you cannot use the "logical or" operator in the typesafe binding case, so you have to use the SetRuleOr method.
+Note, that due to C# language rules, unfortunately you cannot use the "logical or" operator in the typesafe binding case, so you have to use the `SetRuleOr` method.
 
 ## BnfiTermCollection
 This should be used when you have to deal with a list of items.
@@ -122,7 +122,7 @@ Arguments.Rule = Argument.StarList(COMMA);   // zero or more arguments separated
 ```
 
 ### Example 3
-Most of the time you might not want to define a separate BnfiTermCollection variable. If you don't need it, you don't have to, so you can handle collections in a more concise way:
+Most of the time you might not want to define a separate `BnfiTermCollection` variable. If you don't need it, you don't have to, so you can handle collections in a more concise way:
 
 ```
 FunctionCall.Rule =
@@ -133,10 +133,10 @@ FunctionCall.Rule =
     ;
 ```
 
-Note, that we didn't have to deal with domain types here, StarList/PlusList methods take care of it all: the domain type of Argument is D.Argument, so we have it already, and StarList/PlusList methods create bnfterm with type `BnfiTermCollection<List<TItem>, TItem>` by default if generic type parameters are not specified.
+Note, that we didn't have to deal with domain types here, `StarList`/`PlusList` methods take care of it all: the domain type of `Argument` is `D.Argument`, so we have it already, and `StarList`/`PlusList` methods create bnfterm with type `BnfiTermCollection<List<TItem>, TItem>` by default if generic type parameters are not specified.
 
 ## BnfiTermKeyTerm
-This just a simple keyterm terminal type derived from Irony's KeyTerm. (It is needed to be used instead of Irony's KeyTerm due to the implementation of Sarcasm's type system.)
+This just a simple keyterm terminal type derived from Irony's `KeyTerm`. (It is needed to be used instead of Irony's `KeyTerm` due to the implementation of Sarcasm's type system.)
 
 ### Example
 ```
@@ -150,8 +150,8 @@ BnfTermConversion is used in the following situations:
 - when you have to *convert* a Sarcasm-bnfterm into another Sarcasm-bnfterm, which cannot be solved by using any other bnfterm types.
 
 ### Type Safety
-When introducing a typeless bnfterm into Sarcasm's world as a typesafe bnfterm with domain type T, the conversion function converts from object to T.
-When converting a typesafe bnfterm with domain type T1 to a typesafe bnfterm with domain type T2, the conversion function converts from T1 to T2.
+When introducing a typeless bnfterm into Sarcasm's world as a typesafe bnfterm with domain type `T`, the conversion function converts from `object` to `T`.
+When converting a typesafe bnfterm with domain type `T1` to a typesafe bnfterm with domain type `T2`, the conversion function converts from `T1` to `T2`.
 
 ### Example
 Introduce a specific domain value for a specific keyterm:
@@ -205,7 +205,7 @@ var NameRef = new BnfiTermConversion<NameRef>();
 NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), _nameRef => _nameRef.Value);
 ```
 
-We have to use BnfiTermConversion here instead of BnfiTermRecord, because NameRef does not have a public parameterless constructor. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
+We have to use `BnfiTermConversion` here instead of `BnfiTermRecord`, because `NameRef` does not have a public parameterless constructor. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
 
 ```
 NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), NoUnparseByInverse<NameRef, string>());
@@ -226,7 +226,7 @@ NamespaceName.Rule =
     );
 ```
 
-We have to use BnfiTermConversion here instead of BnfiTermRecord, because in NameRef we do not want to store a list of identifiers (list of strings), but we want to store it in a single string with dot characters as separators. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
+We have to use `BnfiTermConversion` here instead of `BnfiTermRecord`, because in `NameRef` we do not want to store a list of identifiers (list of strings), but we want to store it in a single string with dot characters as separators. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
 
 ```
 NamespaceName.Rule =
@@ -239,9 +239,9 @@ NamespaceName.Rule =
 ```
 
 ## QRef and QVal
-These are not types, but methods with BnfTermConversion as return type.
+These are not types, but methods with `BnfTermConversion` as return type.
 
-QRef and QVal (for reference domain type and for value domain type, respectively) in Sarcasm are the equivalent methods for the Q method in Irony. Q means that its argument bnfterm is optional (the same as the `?` operator in regular expressions).
+`QRef` and `QVal` (for reference domain type and for value domain type, respectively) in Sarcasm are the equivalent methods for the `Q` method in Irony. `Q` means that its argument bnfterm is optional (the same as the `?` operator in regular expressions).
 
 ### Example
 If you want to be more concise when defining the grammar rule for your `if` you can write:
@@ -261,10 +261,10 @@ If.Rule =
 ```
 
 ## BnfiTermConstant
-This is the equivalent of Irony's ConstantTerminal. This represents a set of constants as a set of (text,value) pairs.
+This is the equivalent of Irony's `ConstantTerminal`. This represents a set of constants as a set of (text,value) pairs.
 
 ### Type Safety
-The type of the constant values should match the domain type of the BnfTermConstant.
+The type of the constant values should match the domain type of the `BnfTermConstant`.
 
 ### Example
 ```
@@ -276,7 +276,7 @@ var BOOL_CONSTANT = new BnfiTermConstant<bool>()
 ```
 
 ## BnfiTermCopy
-It has two roles. The first role is when you just want to use an extra bnfterm in your grammar just for the sake of abstraction, or to discriminate it from the original bnfterm because you want to refer to it in the unparser's formatter. The second role is when you want to copy an already bound BnfiTermRecord with domain type TBase into a BnfiTermRecord with domain type TDescendant, where TBase is a base class for TDescendant.
+It has two roles. The first role is when you just want to use an extra bnfterm in your grammar just for the sake of abstraction, or to discriminate it from the original bnfterm because you want to refer to it in the unparser's formatter. The second role is when you want to copy an already bound `BnfiTermRecord` with domain type TBase into a `BnfiTermRecord` with domain type `TDescendant`, where `TBase` is a base class for `TDescendant`.
 
 ### Example
 First role:
@@ -354,12 +354,12 @@ IfElse.Rule =
 ```
 
 ## BnfiTermNoAst
-It is used when we want to use a bnfterm in a grammar rule, but we want to produce no AST for it. To tell Sarcasm's type system that it is okay to use it, you should wrap it in a BnfiTermNoAst.
+It is used when we want to use a bnfterm in a grammar rule, but we want to produce no AST for it. To tell Sarcasm's type system that it is okay to use it, you should wrap it in a `BnfiTermNoAst`.
 
 Note, that usually you do not need to use this type of bnfterm.
 
 ### Example
-If, for some reason, you cannot use Sarcasm's BnfiTermKeyTerm:
+If, for some reason, you cannot use Sarcasm's `BnfiTermKeyTerm`:
 
 ```
 var Return = new BnfiTermRecord<D.Return>();
@@ -371,7 +371,7 @@ Return.Rule =
     ;
 ```
 
-but you have a Irony's KeyTerm instead, then you can write this:
+but you have a Irony's `KeyTerm` instead, then you can write this:
 
 ```
 var Return = new BnfiTermRecord<D.Return>();

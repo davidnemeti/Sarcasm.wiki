@@ -74,7 +74,7 @@ If.Rule =
 E.g. if we have an `"if (true) then return 0;"` as parsed AST value, then the unparser is going to choose the first bnfterm list (i.e. `IF + LEFT_PAREN + Expression.BindTo(If, t => t.Condition) + RIGHT_PAREN + THEN + Statement.BindTo(If, t => t.Body)`). If we have `"if (true) then return 0; else return 1;"` then it is going to choose the second bnfterm list.
 
 #### BnfiTermChoice
-If the type of the AST value is not equal to the domain type of the BnfiTermChoice, then that bnfterm is going to win at right side, which domain type is closer to the type of the AST value in the inheritance chain (otherwise the unparser will go deeper to make its decision):
+If the type of the AST value is not equal to the domain type of the `BnfiTermChoice`, then that bnfterm is going to win at right side, which domain type is closer to the type of the AST value in the inheritance chain (otherwise the unparser will go deeper to make its decision):
 
 ```
 var Expression = new BnfiTermChoice<DE.Expression>();
@@ -93,10 +93,10 @@ Expression.SetRuleOr(
 So if we have an AST value with type `DE.BinaryExpression` then the unparser will choose BinaryExpression bnfterm.
 
 #### BnfiTermConversion
-If the BnfiTermConversion has a specific value assigned to it, then the choice will be based on whether this value is equal to the AST value or not. If the BnfiTermConversion can yield utokens directly, then it will be always chosen. Otherwise the unparser will go deeper to make its choice.
+If the `BnfiTermConversion` has a specific value assigned to it, then the choice will be based on whether this value is equal to the AST value or not. If the `BnfiTermConversion` can yield utokens directly, then it will be always chosen. Otherwise the unparser will go deeper to make its choice.
 
 ##### Normal way
-Here the domain types of the bnfterms (`BinaryOperator`, `ADD_OP`, `SUB_OP`, `DIV_OP`) are all `DE.BinaryOperator`, so the unparser cannot choose by BnfiTermChoice, so it goes down to the BnfiTermConversions at right side of the grammar rule:
+Here the domain types of the bnfterms (`BinaryOperator`, `ADD_OP`, `SUB_OP`, `DIV_OP`) are all `DE.BinaryOperator`, so the unparser cannot choose by `BnfiTermChoice`, so it goes down to the `BnfiTermConversions` at right side of the grammar rule:
 
 ```
 BnfiTermConversion<DE.BinaryOperator> ADD_OP = TerminalFactoryS.CreateKeyTerm("+", DE.BinaryOperator.Add);
@@ -109,10 +109,10 @@ var BinaryOperator = new BnfiTermChoice<DE.BinaryOperator>();
 BinaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP;
 ```
 
-So if we have a `DE.BinaryOperator.Sub` AST value, the unparser will choose the SUB_OP bnfterm.
+So if we have a `DE.BinaryOperator.Sub` AST value, the unparser will choose the `SUB_OP` bnfterm.
 
 ##### Yield utokens directly
-You can decide to yield utokens directly for a certain BnfiTermConversion. So instead of this (which yields utokens for each namespace part and each dot character):
+You can decide to yield utokens directly for a certain `BnfiTermConversion`. So instead of this (which yields utokens for each namespace part and each dot character):
 
 ```
 NamespaceName.Rule =
@@ -243,7 +243,7 @@ RegisterOperators(20, Associativity.Left, MUL_OP, DIV_OP);
 RegisterOperators(30, Associativity.Right, POW_OP);
 ```
 
-In this case the unparser (just as the parser) needs the extra information provided by RegisterOperators to do its job and **properly parenthesize** the expressions. However, the unparser needs another extra information to know whether what are the **parentheses keyterms** that belong to `Expression` bnfterm. This can be done by overriding the `GetUnparseControl` method in the grammar, and creating a `ParenthesizedExpression` to provide the information for the unparser:
+In this case the unparser (just as the parser) needs the extra information provided by `RegisterOperators` to do its job and **properly parenthesize** the expressions. However, the unparser needs another extra information to know whether what are the **parentheses keyterms** that belong to `Expression` bnfterm. This can be done by overriding the `GetUnparseControl` method in the grammar, and creating a `ParenthesizedExpression` to provide the information for the unparser:
 
 ```
 protected override UnparseControl GetUnparseControl()
