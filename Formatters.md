@@ -177,37 +177,37 @@ Expression_1
 The formatter methods are being called for each (bnfterm, astValue) pairs, i.e.:
 
 ```
-(Expression_1, Add(NumberLiteral(5), NumberLiteral(8)))
-(BinaryExpression, Add(NumberLiteral(5), NumberLiteral(8)))
-(Expression_2, NumberLiteral(5))
-(NumberLiteral_1, NumberLiteral(5))
+(Expression_1,      Add(NumberLiteral(5), NumberLiteral(8)))
+(BinaryExpression,  Add(NumberLiteral(5), NumberLiteral(8)))
+(Expression_2,      NumberLiteral(5))
+(NumberLiteral_1,   NumberLiteral(5))
 ...
 ```
 
 This is the point where we reach the actual NumberLiteral(5) leave in the parse tree, and any method calls can return `InsertedUtokens`. So the utoken list would look like this if each methods would return something:
 
 ```
-Left Expression_1
-Left BinaryExpression
-Left Expression_2
-Left NumberLiteral_1
+Left    Expression_1
+Left    BinaryExpression
+Left    Expression_2
+Left    NumberLiteral_1
 Content NumberLiteral_1 "5"
-Right NumberLiteral_1
-Right Expression_2
+Right   NumberLiteral_1
+Right   Expression_2
 Between NumberLiteral_1_BinaryOperator
-Left BinaryOperator
+Left    BinaryOperator
 Between NumberLiteral_1_ADD_OP
-Left ADD_OP
+Left    ADD_OP
 Content ADD_OP
-Right ADD_OP
-Right BinaryOperator
+Right   ADD_OP
+Right   BinaryOperator
 Between ADD_OP_Expression_3
-Left Expression_3
+Left    Expression_3
 Between ADD_OP_NumberLiteral_2
-Left NumberLiteral_2
+Left    NumberLiteral_2
 Content NumberLiteral_2 "8"
-Right NumberLiteral_2
-Right Expression_3
+Right   NumberLiteral_2
+Right   Expression_3
 ...
 ```
 
