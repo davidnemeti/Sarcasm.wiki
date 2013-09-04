@@ -236,7 +236,9 @@ The third method is responsible for the indentation. It returns a `BlockIndentat
 - `BlockIndentation.ZeroIndent`
 
 #### GetBlockIndentation
-By using it you can control the indentation of the current `UnparsableAst` and its descendants. Note that the effect of a new BlockIndentation if relative to the effect we already have as BlockIndentation, i.e. BlockIndentations sums up. (So a new BlockIndentation on an UnparsableAst, assuming that one if its ancestors already did a BlockIndentation, means that the current UnparsableAst will be indented by two units.)
+By using it you can control the indentation of the current `UnparsableAst` and its descendants.
+
+Note that the effect of a new `Indent` and `Unindent` is relative to the effect we already have as "current indentation", i.e. `BlockIndentation.Indent` and `BlockIndentation.Unindent` sums up. (So a new `BlockIndentation.Indent` on an UnparsableAst, assuming that one if its ancestors already did a `BlockIndentation.Indent`, means that the current UnparsableAst will be indented by two units.) On the other hand, `BlockIndentation.ZeroIndent` is absolute: the indentation will be zero regardless of the ancestors' indentation.
 
 ```
 protected override BlockIndentation GetBlockIndentation(UnparsableAst leftTerminalLeaveIfAny, UnparsableAst target)
