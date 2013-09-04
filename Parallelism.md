@@ -34,7 +34,7 @@ where *P* is the proportion of the unparser that can be parallelized (thus *1-P*
 
 Using that estimated *P* we can estimate the speedup:
 
-<img src="http://latex.codecogs.com/gif.latex?S_n = \frac{1}{(1-frac{2}{3}) + \frac{frac{2}{3}}{n}} = \frac{3}{1 + \frac{2}{n}}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?S_n = \frac{1}{(1-\frac{2}{3}) + \frac{\frac{2}{3}}{n}} = \frac{3}{1 + \frac{2}{n}}" border="0"/>
 
 The best expected speedup is:
 
