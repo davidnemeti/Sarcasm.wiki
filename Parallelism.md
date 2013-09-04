@@ -30,7 +30,7 @@ If we consider [Amdahl's law](http://en.wikipedia.org/wiki/Amdahl%27s_law#Parall
 
 where *P* is the proportion of the unparser that can be parallalized,
 
-then it can be estimated that <img src="http://latex.codecogs.com/gif.latex?P = 2/3" border="0"/> (calculating with <img src="http://latex.codecogs.com/gif.latex?n = 8" border="0"/> and <img src="http://latex.codecogs.com/gif.latex?S_n = 2.4" border="0"/>).
+then it can be estimated that *P = 2/3* (calculating with *n = 8* and <img src="http://latex.codecogs.com/gif.latex?S_n = 2.4" border="0"/>).
 
 Thus, the best expected speedup is <img src="http://latex.codecogs.com/gif.latex?\lim_{n \rightarrow \infty} S_n = \lim_{n \right_arrow \infty} \frac{1}{(1-P) + \frac{P}{n}} = \frac{1}{1 - P} = \frac{1}{1 - \frac{2}{3}} = 3" border="0"/>)
 
