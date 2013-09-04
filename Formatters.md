@@ -116,7 +116,8 @@ The first four are evident, only `NoWhitespace` might need some explanation: it 
 By using this you can control what utokens should be inserted to the left and to the right of the given `UnparsableAst`.
 
 ```
-protected override void GetUtokensAround(UnparsableAst target, out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
+protected override void GetUtokensAround(UnparsableAst target,
+    out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
 {
     base.GetUtokensAround(target, out leftInsertedUtokens, out rightInsertedUtokens);
 
@@ -141,8 +142,11 @@ By using this you can control what utokens should be inserted between the given 
 protected override InsertedUtokens GetUtokensBetween(UnparsableAst leftTerminalLeaveTarget, UnparsableAst rightTarget)
 {
     // no whitespace between a nameref and "(" (typically: function call)
-    else if (leftTerminalLeaveTarget.AstImage != null && leftTerminalLeaveTarget.AstImage.AstValue is DC.NameRef && rightTarget.BnfTerm == B.LEFT_PAREN)
+    if (leftTerminalLeaveTarget.AstImage != null &&
+        leftTerminalLeaveTarget.AstImage.AstValue is DC.NameRef && rightTarget.BnfTerm == B.LEFT_PAREN)
+    {
         return UtokenInsert.NoWhitespace();
+    }
 
     // no whitespace between a "Write" keyterm and "("
     else if (leftTerminalLeaveTarget.BnfTerm == B.WRITE && rightTarget.BnfTerm == B.LEFT_PAREN)
@@ -160,50 +164,50 @@ These methods are being called for each node in the parse tree that is built by 
 E.g. if we unparse an expression `Add(NumberLiteral(5), NumberLiteral(8))` the following parse tree will be built by the unparser:
 
 ```
-Expression'1
+Expression_1
     BinaryExpression
-        Expression'2
-            NumberLiteral'1 "5"
+        Expression_2
+            NumberLiteral_1 "5"
         BinaryOperator
             ADD_OP
-        Expression'3
-            NumberLiteral'2 "8"
+        Expression_3
+            NumberLiteral_2 "8"
 ```
 
 The formatter methods are being called for each (bnfterm, astValue) pairs, i.e.:
 
 ```
-(Expression'1, Add(NumberLiteral(5), NumberLiteral(8)))
+(Expression_1, Add(NumberLiteral(5), NumberLiteral(8)))
 (BinaryExpression, Add(NumberLiteral(5), NumberLiteral(8)))
-(Expression'2, NumberLiteral(5))
-(NumberLiteral'1, NumberLiteral(5))
+(Expression_2, NumberLiteral(5))
+(NumberLiteral_1, NumberLiteral(5))
 ...
 ```
 
 This is the point where we reach the actual NumberLiteral(5) leave in the parse tree, and any method calls can return `InsertedUtokens`. So the utoken list would look like this if each methods would return something:
 
 ```
-Left Expression'1
+Left Expression_1
 Left BinaryExpression
-Left Expression'2
-Left NumberLiteral'1
-Content NumberLiteral'1 "5"
-Right NumberLiteral'1
-Right Expression'2
-Between NumberLiteral'1_BinaryOperator
+Left Expression_2
+Left NumberLiteral_1
+Content NumberLiteral_1 "5"
+Right NumberLiteral_1
+Right Expression_2
+Between NumberLiteral_1_BinaryOperator
 Left BinaryOperator
-Between NumberLiteral'1_ADD_OP
+Between NumberLiteral_1_ADD_OP
 Left ADD_OP
 Content ADD_OP
 Right ADD_OP
 Right BinaryOperator
-Between ADD_OP_Expression'3
-Left Expression'3
-Between ADD_OP_NumberLiteral'2
-Left NumberLiteral'2
-Content NumberLiteral'2 "8"
-Right NumberLiteral'2
-Right Expression'3
+Between ADD_OP_Expression_3
+Left Expression_3
+Between ADD_OP_NumberLiteral_2
+Left NumberLiteral_2
+Content NumberLiteral_2 "8"
+Right NumberLiteral_2
+Right Expression_3
 ...
 ```
 
@@ -314,7 +318,8 @@ public IndentStyle IndentStyle { get; set; }
 Then implement the formatter methods:
 
 ```
-protected override void GetUtokensAround(UnparsableAst target, out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
+protected override void GetUtokensAround(UnparsableAst target,
+    out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
 {
     base.GetUtokensAround(target, out leftInsertedUtokens, out rightInsertedUtokens);
 
@@ -337,8 +342,11 @@ protected override void GetUtokensAround(UnparsableAst target, out InsertedUtoke
 
 protected override InsertedUtokens GetUtokensBetween(UnparsableAst leftTerminalLeaveTarget, UnparsableAst rightTarget)
 {
-    if (rightTarget.BnfTerm == B.ELSE && leftTerminalLeaveTarget.BnfTerm == B.END && IndentStyle == GrammarC.IndentStyle.KernighanAndRitchie)
+    if (rightTarget.BnfTerm == B.ELSE && leftTerminalLeaveTarget.BnfTerm == B.END &&
+        IndentStyle == GrammarC.IndentStyle.KernighanAndRitchie)
+    {
         return UtokenInsert.Space().SetPriority(10);
+    }
 
     else
         return base.GetUtokensBetween(leftTerminalLeaveTarget, rightTarget);
@@ -389,7 +397,8 @@ public bool FlattenIfHierarchy { get; set; }
 Then implement the formatter methods:
 
 ```
-protected override void GetUtokensAround(UnparsableAst target, out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
+protected override void GetUtokensAround(UnparsableAst target,
+    out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
 {
     base.GetUtokensAround(target, out leftInsertedUtokens, out rightInsertedUtokens);
 
@@ -420,8 +429,11 @@ protected override BlockIndentation GetBlockIndentation(UnparsableAst leftTermin
     else if (target.BnfTerm.EqualToAny(B.BEGIN, B.END))
         return BlockIndentation.Indent;
 
-    else if (FlattenIfHierarchy && leftTerminalLeaveIfAny != null && leftTerminalLeaveIfAny.BnfTerm == B.ELSE && target.BnfTerm == B.If)
+    else if (FlattenIfHierarchy && leftTerminalLeaveIfAny != null &&
+        leftTerminalLeaveIfAny.BnfTerm == B.ELSE && target.BnfTerm == B.If)
+    {
         return BlockIndentation.Unindent;
+    }
 
     else
         return base.GetBlockIndentation(leftTerminalLeaveIfAny, target);
