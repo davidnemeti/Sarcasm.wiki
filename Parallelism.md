@@ -11,8 +11,10 @@ Here are the results of unparsing a simple, large test file (30010 lines, 87022 
 | 4                     | 4.6 s     | 1.7     | 0.4
 | 8                     | 3.2 s     | 2.4     | 0.3
 
-The [speedup](http://en.wikipedia.org/wiki/Speedup) for a given DegreeOfParallelism is the ratio of the execution time of the sequential unparsing and the execution time of the parallel unparsing for the given DegreeOfParallelism. In ideal case when everything can be parallelized, it would be equal to DegreeOfParallelism.
+The [speedup](http://en.wikipedia.org/wiki/Speedup) is defined with the following formula:
 
 <img src="http://latex.codecogs.com/gif.latex?S_p = \frac{T_1}{T_p}" border="0"/>
+
+where <img src="http://latex.codecogs.com/gif.latex?p" border="0"/> is the DegreeOfParallelism.
 
 Efficiency for a given DegreeOfParallelism is the ratio of the speedup for the given DegreeOfParallelism and DegreeOfParallelism.
