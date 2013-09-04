@@ -16,8 +16,8 @@ The [speedup](http://en.wikipedia.org/wiki/Speedup) is defined with the followin
 <img src="http://latex.codecogs.com/gif.latex?S_n = \frac{T_1}{T_n}" border="0"/>
 
 where:
-- <img src="http://latex.codecogs.com/gif.latex?n" border="0"/> is the DegreeOfParallelism
-- <img src="http://latex.codecogs.com/gif.latex?T_1" border="0"/> is the execution time of the sequential algorithm
+- *n* is the DegreeOfParallelism
+- T<sub>1</sub> <img src="http://latex.codecogs.com/gif.latex?T_1" border="0"/> is the execution time of the sequential algorithm
 - <img src="http://latex.codecogs.com/gif.latex?T_n" border="0"/> is the execution time of parallel algorithm with n as DegreeOfParallelism
 
 Efficiency for a given DegreeOfParallelism is defined with the following formula:
@@ -32,7 +32,9 @@ where *P* is the proportion of the unparser that can be parallalized,
 
 then it can be estimated that *P = 2/3* (calculating with *n = 8* and <img src="http://latex.codecogs.com/gif.latex?S_n = 2.4" border="0"/>).
 
-Thus, the best expected speedup is <img src="http://latex.codecogs.com/gif.latex?\lim_{n \to \infty} S_n = \lim_{n \to \infty} \frac{1}{(1-P) + \frac{P}{n}} = \frac{1}{1 - P} = \frac{1}{1 - \frac{2}{3}} = 3" border="0"/>
+Thus, the best expected speedup is:
+
+<img src="http://latex.codecogs.com/gif.latex?\lim_{n \to \infty} S_n = \lim_{n \to \infty} \frac{1}{(1-P) + \frac{P}{n}} = \frac{1}{1 - P} = \frac{1}{1 - \frac{2}{3}} = 3" border="0"/>
 
 We could also estimate the efficiency if we calculate the efficiency by Amdahl's law:
 
