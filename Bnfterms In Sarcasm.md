@@ -1,6 +1,6 @@
 In order to provide domain-grammar bindings, typesafe grammars and automatic unparsing, Sarcasm has some extra bnfterm types in addition to those in Irony (BnfTerm is a common base class for NonTerminal and Terminal in Irony). These bnfterm types should be used if one would like to use Sarcasm's features.
 
-Each Sarcasm-bnfterm has a typesafe and a typeless version as well. The typesafe version are the generic types with the domain type as generic parameters, while the typeless version are non-generic types with a `TL` suffix. (e.g. BnfiTermRecord<TD> is the typesafe version, BnfiTermRecordTL is the typeless version; BnfiTermRecord is their base class, and should not be used)
+Each Sarcasm-bnfterm has a typesafe and a typeless version as well. The typesafe version are the generic types with the domain type as generic parameters, while the typeless version are non-generic types with a `TL` suffix. (e.g. `BnfiTermRecord<TD>` is the typesafe version, BnfiTermRecordTL is the typeless version; BnfiTermRecord is their base class, and should not be used)
 
 For the sake of brevity we only discuss the typesafe versions here.
 
@@ -98,7 +98,7 @@ Note, that due to C# language rules, unfortunately you cannot use the "logical o
 This should be used when you have to deal with a list of items.
 
 ### Restrictions
-The domain type (the type of the collection) must have a public parameterless constructor, and must implement ICollection<T> interface, where T is the domain type of the items in the collection. There is no restrictions for the domain type of the items.
+The domain type (the type of the collection) must have a public parameterless constructor, and must implement `ICollection<T>` interface, where T is the domain type of the items in the collection. There is no restrictions for the domain type of the items.
 
 ### Type Safety
 It transforms typesafe items into a typesafe collection.
@@ -133,7 +133,7 @@ FunctionCall.Rule =
     ;
 ```
 
-Note, that we didn't have to deal with domain types here, StarList/PlusList methods take care of it all: the domain type of Argument is D.Argument, so we have it already, and StarList/PlusList methods create bnfterm with type BnfiTermCollection<List<TItem>, TItem> by default if generic type parameters are not specified.
+Note, that we didn't have to deal with domain types here, StarList/PlusList methods take care of it all: the domain type of Argument is D.Argument, so we have it already, and StarList/PlusList methods create bnfterm with type `BnfiTermCollection<List<TItem>, TItem>` by default if generic type parameters are not specified.
 
 ## BnfiTermKeyTerm
 This just a simple keyterm terminal type derived from Irony's KeyTerm. (It is needed to be used instead of Irony's KeyTerm due to the implementation of Sarcasm's type system.)
