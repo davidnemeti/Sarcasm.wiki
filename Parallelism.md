@@ -15,6 +15,11 @@ The [speedup](http://en.wikipedia.org/wiki/Speedup) is defined with the followin
 
 <img src="http://latex.codecogs.com/gif.latex?S_p = \frac{T_1}{T_p}" border="0"/>
 
-where <img src="http://latex.codecogs.com/gif.latex?p" border="0"/> is the DegreeOfParallelism.
+where:
+- <img src="http://latex.codecogs.com/gif.latex?p" border="0"/> is the DegreeOfParallelism
+- <img src="http://latex.codecogs.com/gif.latex?T_1" border="0"/> is the execution time of the sequential algorithm
+- <img src="http://latex.codecogs.com/gif.latex?T_p" border="0"/> is the execution time of parallel algorithm with p as DegreeOfParallelism
 
-Efficiency for a given DegreeOfParallelism is the ratio of the speedup for the given DegreeOfParallelism and DegreeOfParallelism.
+Efficiency for a given DegreeOfParallelism is defined with the following formula:
+
+<img src="http://latex.codecogs.com/gif.latex?S_p = \frac{S_p}{p} = \frac{T_1}{p*T_p}" border="0"/>
