@@ -162,3 +162,5 @@ Note, that some decoration keys might be missing in certain platforms, or one po
 E.g. `DecorKeyConnector.FontStyle` for Windows Forms has the type `Drawing.FontStyle` and holds the `Bold`, `Italic`, `Underline` and `Strikeout` decoration values, while in the portable decoration world these are mapped to different decoration keys (`DecorationKey.FontStyle`, `DecorationKey.FontWeight`, `DecorationKey.TextDecoration`) and types (`Styles.FontStyle`, `Styles.FontWeight`, `Styles.TextDecoration`).
 
 Sarcasm has four predefined decoration connectors in separates projects: DecorationConnector.WPF, DecorationConnector.Forms, DecorationConnector.Silverlight and DecorationConnector.Android (this latter one is for [Xamarin.Android](http://xamarin.com/monoforandroid)).
+
+If you are interested in the unparser's lazy evaluation, continue with [[Lazy Evaluation]].
