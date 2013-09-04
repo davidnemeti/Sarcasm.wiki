@@ -16,11 +16,11 @@ Here are the results of unparsing a simple, large test file (30010 lines, 87022 
 <img src="http://latex.codecogs.com/gif.latex?S_n = \frac{T_1}{T_n}" border="0"/>
 
 where:
-- *n* is the DegreeOfParallelism
-- *T<sub>1</sub>* is the execution time of the sequential algorithm
-- *T<sub>n</sub>* is the execution time of parallel algorithm with n as DegreeOfParallelism
+- *n* is the `DegreeOfParallelism`
+- *T<sub>1</sub>* is the execution time of the *sequential* part
+- *T<sub>n</sub>* is the execution time of *parallel* part with *n* as `DegreeOfParallelism`
 
-**Efficiency** for a given DegreeOfParallelism is defined with the following formula:
+**Efficiency** is defined with the following formula:
 
 <img src="http://latex.codecogs.com/gif.latex?E_n = \frac{S_n}{n} = \frac{T_1}{n T_n}" border="0"/>
 
@@ -44,4 +44,4 @@ We can also estimate the efficiency if we calculate the efficiency by Amdahl's l
 
 <img src="http://latex.codecogs.com/gif.latex?E_n = \frac{\frac{1}{(1-P) + \frac{P}{n}}}{n} = \frac{1}{(1-P)n + P} = \frac{3}{n + 2}" border="0"/>
 
-Of course, due to the sequential part the efficiency approaches zero as the *n* increases.
+Of course, due to the sequential part, the efficiency approaches zero as *n* increases.
