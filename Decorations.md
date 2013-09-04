@@ -1,6 +1,6 @@
 Decorations are mainly for syntax highlight. By using Sarcasm's formatter extremely advanced syntax highlight can be provided for the unparsed text. Each utoken can have a decoration which is actually a dictionary with key-value pairs. Sarcasm's formatter knows nothing about colors, fonts, etc.
 
-In your grammar's formatter you can decorate e.g. red foreground colour on keyword utokens. This could be done e.g. by using System.Windows.Media.Color.Red, and although Sarcasm would be platform independent (since it knows nothing about e.g. ), however your formatter will be tied to WPF, and therefore it cannot be platform independent or portable.
+In your grammar's formatter you can decorate e.g. red foreground colour on keyword utokens. This could be done e.g. by using System.Windows.Media.Color.Red, and although Sarcasm would be platform independent (since it knows nothing about e.g. ), however your formatter would be tied to WPF, therefore it would not be platform independent, thus could not be portable.
 
 ## Platform independence for portability
 Therefore Sarcasm provide a bunch of decoration keys and types (they are almost equivalent to the styles in WPF). A decoration key is an entity that designates the target for a certain decoration, e.g. the background color, the foreground color, the font style, etc. Each decoration key has a generic type parameter (for typesafety), which determine the type of the values that can be assigned to the given key.
