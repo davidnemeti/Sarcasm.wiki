@@ -30,7 +30,7 @@ If we consider [Amdahl's law](http://en.wikipedia.org/wiki/Amdahl%27s_law#Parall
 
 where *P* is the proportion of the unparser that can be parallalized,
 
-then it can be estimated that *P = 2/3* (calculating with *n = 8* and *S<sub>n</sub> = 2.4*).
+then it can be estimated that *P = 2 / 3* (calculating with *n = 8* and *S<sub>n</sub> = 2.4*).
 
 Thus, the best expected speedup is:
 
