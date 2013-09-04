@@ -22,4 +22,4 @@ where:
 
 Efficiency for a given DegreeOfParallelism is defined with the following formula:
 
-<img src="http://latex.codecogs.com/gif.latex?S_p = \frac{S_p}{p} = \frac{T_1}{p*T_p}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?S_p = \frac{S_p}{p} = \frac{T_1}{p T_p}" border="0"/>
