@@ -445,3 +445,5 @@ protected override BlockIndentation GetBlockIndentation(UnparsableAst leftTermin
 ```
 
 Of course, as it was mentioned before, these two formatters can be combined. To see an example look at the formatter in [MiniPL's GrammarC](../tree/master/MiniPL/MiniPL/Grammars/GrammarC.cs).
+
+If you are interested in how to do advanced syntax highlight, continue with [[Decorations]].
