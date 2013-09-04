@@ -40,7 +40,7 @@ Unparser unparser = new Unparser(grammar);
 string unparsedText = unparser.Unparse(expression).AsText(unparser);
 ```
 
-## Choosing between bnfterm lists
+## Choosing between alternatives
 If the right side of a grammar rule contains more than one bnfterm lists (separated by the "logical or" operator), then the unparser has to choose between them.
 
 ### Automatically
@@ -95,6 +95,7 @@ So if we have an AST value with type `DE.BinaryExpression` then the unparser wil
 #### BnfiTermConversion
 If the BnfiTermConversion has a specific value assigned to it, then the choice will be based on whether this value is equal to the AST value or not. If the BnfiTermConversion can yield utokens directly, then it will be always chosen. Otherwise the unparser will go deeper to make its choice.
 
+##### Normal way
 Here the domain types of the bnfterms (`BinaryOperator`, `ADD_OP`, `SUB_OP`, `DIV_OP`) are all `DE.BinaryOperator`, so the unparser cannot choose by BnfiTermChoice, so it goes down to the BnfiTermConversions at right side of the grammar rule:
 
 ```
@@ -137,8 +138,54 @@ NamespaceName.Rule =
 NamespaceName.UtokenizerForUnparse = (formatProvider, reference, astValue) => new [] { UtokenValue.CreateText(nameRef.Value, reference) };
 ```
 
-## Unparsing expressions, operators - precedence and associativity
-There are two ways of defining expressions in a grammar.
+### Manually
+If, for any reason, the automatic way how the unparser chooses between the alternatives does not suit you, you can do it manually by overriding the automatic behaviour. To do this you have to use an `UnparseHint` by calling the method `SetUnparsePriority` from inside one or more alternatives in your grammar rule.
+
+You can calculate an `int?` number by examining the astValue and the childAstValues if needed, and return with it. The choice will be the highest non-null priority (the first highest, if there are more equal highest); if there is not any, then the automatic behaviour will be applied by skipping those alternatives that have null priorities.
+
+So if you return a non-null number then this number will be compared to other non-null numbers in other alternatives in your grammar rule, and the highest will win. If you return null then that alternative will not be chosen.
+
+This feature is used by Sarcasm' JsonGrammar where the `NUMBER` is a typeless numberliteral, thus its domain type is `object`. The problem is that we only want to unparse an `object` as numberliteral if the `object` is an `int` or `double`. The other problematic situation is when we have the `null` value, in this case we want to unparse it as a `null` constant.
+
+```
+Object.Rule =
+    NUMBER + SetUnparsePriority((astValue, childAstValues) => astValue is int || astValue is double ? (int?)1 : null)
+    |
+    STRING
+    |
+    BOOLEAN
+    |
+    Array
+    |
+    NULL + SetUnparsePriority((astValue, childAstValues) => astValue == null ? (int?)1 : null)
+    |
+    OBJECT_BEGIN
+    + KeyValuePairs.ConvertValue(KeyValuePairsToObject, ObjectToKeyValuePairs)
+    + OBJECT_END
+    ;
+```
+
+## Unparsing expressions
+When an expression is in the "tree structure" the structure itself determines the operands of the operators, or in other words: the "scope" of the operators.
+
+### Example
+`Add(Mul(1, 2), 3)` means that the `Mul` operator has `1` and `2` as operands, while the `Add` operator has the value of the `Mul(1, 2)` expression and `3` as operands.
+
+`Mul(Add(1, 2), 3)` means that the `Add` operator has `1` and `2` as operands, while the `Mul` operator has the value of the `Add(1, 2)` expression and `3` as operands.
+
+Now, when we are unparsing this tree structure into text, we have to choose a notation (the notation is determined by the grammar rules). The most prevalent notation is the infix notation (the example grammars determine infix notation), but the notation can be prefix, postfix or function-style as well (function-style is the notation that were used in the example above since it perfectly visualizes the tree structure).
+
+You can find a complete, working [Expression example](../tree/master/MiniPL/Expression) in the MiniPL project. You can find there an Expr domain, and four grammars for it: GrammarInfix, GrammarPrefix, GrammarPostfix and GrammarFunc (function-style).
+
+So, the problem with unparsing an expression in the infix notation is that you have to parenthesize the expressions to preserve and visualize the "scopes" of the operators that were encoded into the tree structure.
+
+The unparsed text representation of the `Add(Mul(1, 2), 3)` expression is `"1 * 2 + 3"`, so no parentheses are needed.
+
+On the other hand, the unparsed text representation of the `Mul(Add(1, 2), 3)` expression is `"(1 + 2) * 3"`, so parentheses are needed here.
+
+If we want to deal with (it means parsing or unparsing) the text representation of an expression in infix notation then we should assign precedences and associativities to the operators (note that if the expression is just represented in the tree structure, or in postfix, prefix or function-style notation in text format, then the precedences and associativities are not needed at all), and use parentheses to "override" the default precedences and associativities if needed.
+
+Regarding the precedences and associativities there are two main ways of defining expressions in a grammar: the implicit and the explicit way.
 
 ### Implicit precedence and associativity
 The precedence and associativity of the operators are implicitly coded into the grammar by the "*depth*" and *order* of the bnfterms (domain-grammar bindings are omitted for brevity):
@@ -169,7 +216,7 @@ Exponent.Rule =
     NumberLiteral;
 ```
 
-In this case the unparser (just as the parser) can do its job without further information, and the expression will be properly parenthesized.
+In this case the unparser (just as the parser) can do its job without further information, and the expression will be **properly parenthesized**.
 
 ### Explicit precedence and associativity
 The precedence and associativity of the operators are explicitly given as an extra information to the grammar (domain-grammar bindings are omitted for brevity):
@@ -192,14 +239,18 @@ Expression.Rule =
 
 RegisterOperators(10, Associativity.Left, ADD_OP, SUB_OP);
 RegisterOperators(20, Associativity.Left, MUL_OP, DIV_OP);
-RegisterOperators(30, Associativity.Right, B.POW_OP);
+RegisterOperators(30, Associativity.Right, POW_OP);
 ```
 
-In this case the unparser (just as the parser) needs the extra information provided by RegisterOperators to do its job. However, the unparser needs another extra information to know whether what are the parentheses keyterms that belong to `Expression` bnfterm. This can be done by overriding the `GetUnparseControl` method in the grammar, and creating a `ParenthesizedExpression` to provide the information for the unparser:
+In this case the unparser (just as the parser) needs the extra information provided by RegisterOperators to do its job and **properly parenthesize** the expressions. However, the unparser needs another extra information to know whether what are the **parentheses keyterms** that belong to `Expression` bnfterm. This can be done by overriding the `GetUnparseControl` method in the grammar, and creating a `ParenthesizedExpression` to provide the information for the unparser:
 
 ```
 protected override UnparseControl GetUnparseControl()
 {
-    return UnparseControl.Create(this, new Formatter(this), new ParenthesizedExpression(B.Expression, B.LEFT_PAREN, B.RIGHT_PAREN));
+    return UnparseControl.Create(
+        this,
+        new Formatter(this),
+        new ParenthesizedExpression(Expression, LEFT_PAREN, RIGHT_PAREN)
+        );
 }
 ```
