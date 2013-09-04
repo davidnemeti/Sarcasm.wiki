@@ -10,4 +10,4 @@
   - [[Decorations]]
   - [[Lazy Evaluation]]
   - [[Parallelism]]
-- Mystique
+- [[Mystique]]

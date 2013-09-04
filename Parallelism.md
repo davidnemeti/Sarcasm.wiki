@@ -11,7 +11,7 @@ Here are the results of unparsing a simple, large test file (30010 lines, 87022 
 | 4                     | 4.6 s     | 1.7     | 0.4
 | 8                     | 3.2 s     | 2.4     | 0.3
 
-The [speedup](http://en.wikipedia.org/wiki/Speedup) is defined with the following formula:
+**[Speedup](http://en.wikipedia.org/wiki/Speedup)** is defined with the following formula:
 
 <img src="http://latex.codecogs.com/gif.latex?S_n = \frac{T_1}{T_n}" border="0"/>
 
@@ -20,24 +20,30 @@ where:
 - *T<sub>1</sub>* is the execution time of the sequential algorithm
 - *T<sub>n</sub>* is the execution time of parallel algorithm with n as DegreeOfParallelism
 
-Efficiency for a given DegreeOfParallelism is defined with the following formula:
+**Efficiency** for a given DegreeOfParallelism is defined with the following formula:
 
 <img src="http://latex.codecogs.com/gif.latex?E_n = \frac{S_n}{n} = \frac{T_1}{n T_n}" border="0"/>
+
+**Ideal speedup** would be *S<sub>n</sub> = n*, this is when we reach the **ideal efficiency** *E<sub>n</sub> = 1*. Due to the sequential part we do not reach the ideal values.
 
 If we consider [Amdahl's law](http://en.wikipedia.org/wiki/Amdahl%27s_law#Parallelization):
 
 <img src="http://latex.codecogs.com/gif.latex?S_n = \frac{1}{(1-P) + \frac{P}{n}}" border="0"/>
 
-where *P* is the proportion of the unparser that can be parallalized,
+where *P* is the proportion of the unparser that can be parallelized (thus *1-P* is the sequential proportion), then it can be estimated that *P = 2 / 3* (calculating with *n = 8* and *S<sub>n</sub> = 2.4*).
 
-then it can be estimated that *P = 2 / 3* (calculating with *n = 8* and *S<sub>n</sub> = 2.4*).
+Using that estimated *P* we can estimate the speedup:
 
-Thus, the best expected speedup is:
+<img src="http://latex.codecogs.com/gif.latex?S_n = \frac{1}{(1-frac{2}{3}) + \frac{frac{2}{3}}{n}} = \frac{3}{1 + \frac{2}{n}}" border="0"/>
+
+The best expected speedup is:
 
 <img src="http://latex.codecogs.com/gif.latex?\lim_{n \to \infty} S_n = \lim_{n \to \infty} \frac{1}{(1-P) + \frac{P}{n}} = \frac{1}{1 - P} = \frac{1}{1 - \frac{2}{3}} = 3" border="0"/>
 
-We could also estimate the efficiency if we calculate the efficiency by Amdahl's law:
+We can also estimate the efficiency if we calculate the efficiency by Amdahl's law:
 
 <img src="http://latex.codecogs.com/gif.latex?E_n = \frac{\frac{1}{(1-P) + \frac{P}{n}}}{n} = \frac{1}{(1-P)n + P} = \frac{3}{n + 2}" border="0"/>
 
 Of course, due to the sequential part the efficiency approaches zero as the *n* increases.
+
+If you are interested in Mystique, a demo project to show what Sarcasm and Irony together capable of, continue with [[Mystique]].
