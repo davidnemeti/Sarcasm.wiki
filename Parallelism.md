@@ -24,7 +24,7 @@ where:
 
 <img src="http://latex.codecogs.com/gif.latex?E_n = \frac{S_n}{n} = \frac{T_1}{n T_n}" border="0"/>
 
-**Ideal speedup** would be *S<sub>n</sub> = n*, this is when we reach the **ideal efficiency** *E<sub>n</sub> = 1*. Due to the sequential part we do not reach the ideal values.
+**Ideal speedup** would be *S<sub>n</sub> = n*, this is when we reach the **ideal efficiency** which is *E<sub>n</sub> = 1*. Due to the sequential part we do not reach the ideal values.
 
 If we consider [Amdahl's law](http://en.wikipedia.org/wiki/Amdahl%27s_law#Parallelization):
 
