@@ -182,7 +182,7 @@ So, the problem with unparsing an expression in the infix notation is that you h
 
 The unparsed text representation of the `Add(Mul(1, 2), 3)` expression is `"1 * 2 + 3"`, so no parentheses are needed.
 
-On the other hand, the unparsed text representation of the `Mul(Add(1, 2), 3)` expression is `"(1 + 2) * 3"`, so parentheses are needed here.
+On the other hand, the unparsed text representation of the `Mul(Add(1, 2), 3)` expression is `"(1 + 2) * 3"`, so parentheses are needed here, since `"1 + 2 * 3"` would mean `Add(1, Mul(2, 3))`, which is different than our original expression.
 
 If we want to deal with (it means parsing or unparsing) the text representation of an expression in infix notation then we should assign precedences and associativities to the operators (note that if the expression is just represented in the tree structure, or in postfix, prefix or function-style notation in text format, then the precedences and associativities are not needed at all), and use parentheses to "override" the default precedences and associativities if needed.
 
