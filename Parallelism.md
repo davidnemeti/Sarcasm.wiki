@@ -13,13 +13,29 @@ Here are the results of unparsing a simple, large test file (30010 lines, 87022 
 
 The [speedup](http://en.wikipedia.org/wiki/Speedup) is defined with the following formula:
 
-<img src="http://latex.codecogs.com/gif.latex?S_p = \frac{T_1}{T_p}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?S_n = \frac{T_1}{T_n}" border="0"/>
 
 where:
-- <img src="http://latex.codecogs.com/gif.latex?p" border="0"/> is the DegreeOfParallelism
+- <img src="http://latex.codecogs.com/gif.latex?n" border="0"/> is the DegreeOfParallelism
 - <img src="http://latex.codecogs.com/gif.latex?T_1" border="0"/> is the execution time of the sequential algorithm
-- <img src="http://latex.codecogs.com/gif.latex?T_p" border="0"/> is the execution time of parallel algorithm with p as DegreeOfParallelism
+- <img src="http://latex.codecogs.com/gif.latex?T_n" border="0"/> is the execution time of parallel algorithm with n as DegreeOfParallelism
 
 Efficiency for a given DegreeOfParallelism is defined with the following formula:
 
-<img src="http://latex.codecogs.com/gif.latex?S_p = \frac{S_p}{p} = \frac{T_1}{p T_p}" border="0"/>
+<img src="http://latex.codecogs.com/gif.latex?E_n = \frac{S_n}{n} = \frac{T_1}{n T_n}" border="0"/>
+
+If we consider [Amdahl's law](http://en.wikipedia.org/wiki/Amdahl%27s_law#Parallelization):
+
+<img src="http://latex.codecogs.com/gif.latex?S_n = \frac{1}{(1-P) + \frac{P}{n}}" border="0"/>
+
+where <img src="http://latex.codecogs.com/gif.latex?P" border="0"/> is the proportion of the unparser that can be parallalized,
+
+then it can be estimated that <img src="http://latex.codecogs.com/gif.latex?P = \frac{2}{3}" border="0"/> (calculating with <img src="http://latex.codecogs.com/gif.latex?n = 8" border="0"/> and <img src="http://latex.codecogs.com/gif.latex?S_n = 2.4" border="0"/>).
+
+Thus, the best expected speedup is <img src="http://latex.codecogs.com/gif.latex?\lim_{n \right_arrow \infty} S_n = \lim_{n \right_arrow \infty} \frac{1}{(1-P) + \frac{P}{n}} = \frac{1}{1 - P} = \frac{1}{1 - \frac{2}{3}} = 3" border="0"/>)
+
+We could also estimate the efficiency if we calculate the efficiency by Amdahl's law:
+
+<img src="http://latex.codecogs.com/gif.latex?E_n = \frac{\frac{1}{(1-P) + \frac{P}{n}}}{n} = \frac{1}{(1-P)n + P} = \frac{3}{n + 2}" border="0"/>
+
+Of course, due to the sequential part the efficiency approaches zero as the *n* increases.
