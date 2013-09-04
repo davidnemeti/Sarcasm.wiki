@@ -135,7 +135,8 @@ NamespaceName.Rule =
         NoUnparseByInverse<NameRef, IEnumerabe<string>>()
     );
 
-NamespaceName.UtokenizerForUnparse = (formatProvider, reference, astValue) => new [] { UtokenValue.CreateText(nameRef.Value, reference) };
+NamespaceName.UtokenizerForUnparse =
+    (formatProvider, reference, astValue) => new [] { UtokenValue.CreateText(nameRef.Value, reference) };
 ```
 
 ### Manually
