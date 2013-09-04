@@ -17,8 +17,8 @@ The [speedup](http://en.wikipedia.org/wiki/Speedup) is defined with the followin
 
 where:
 - *n* is the DegreeOfParallelism
-- T<sub>1</sub> <img src="http://latex.codecogs.com/gif.latex?T_1" border="0"/> is the execution time of the sequential algorithm
-- <img src="http://latex.codecogs.com/gif.latex?T_n" border="0"/> is the execution time of parallel algorithm with n as DegreeOfParallelism
+- *T<sub>1</sub>* is the execution time of the sequential algorithm
+- *T<sub>n</sub>* is the execution time of parallel algorithm with n as DegreeOfParallelism
 
 Efficiency for a given DegreeOfParallelism is defined with the following formula:
 
