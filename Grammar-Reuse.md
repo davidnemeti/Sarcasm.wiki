@@ -1,4 +1,6 @@
-It can happen that you have a domain and a grammar, and you want to reuse them in another domain and grammar which are supersets of the formers. E.g. a programming language domain can use an expression domain (note that MiniPL grammar does not reuse Expr grammar, because MiniPL grammar not a strict superset of Expr grammar because of the changed grammar rules related to expressions; thus only MiniPL domain reuse the Expr domain).
+It can happen that you have a domain and a grammar, and you want to reuse them in another domain and grammar which are supersets of the formers, respectively. E.g. a programming language domain can use an expression domain (note that MiniPL grammar does not reuse Expr grammar, because MiniPL grammar is not a strict superset of Expr grammar due to the different grammar rules related to expressions; thus only MiniPL domain reuses Expr domain).
+
+Let's see an example for reuse.
 
 MyExpression domain:
 
@@ -18,7 +20,7 @@ namespace MyExpression
 }
 ```
 
-The reuse of a domain is simple, just use the definitions in MyPL domain.
+The reuse of a domain is simple, just use the definitions of MyExpression domain in MyPL domain.
 
 ```c#
 using DE = MyExpression.DomainDefinitions;
@@ -41,13 +43,15 @@ namespace MyPL
             public Name Name { get; set; }
             public Type Type { get; set; }
             [Optional]
-            public DE.Expression InitValue { get; set; }    // reuse of other domain
+            public DE.Expression InitValue { get; set; }    // reuse of MyExpression domain
         }
 
         // etc.
     }
 }
 ```
+
+MyExpression grammar:
 
 ```c#
 using DE = MyExpression.DomainDefinitions;
@@ -85,7 +89,9 @@ namespace MyExpression
 }
 ```
 
-You can reuse one or more grammars by composition, i.e. you have the other grammars inside your grammar as members. You also need to call `IncludeGrammar` in your grammar's constructor:
+You can reuse one or more grammars by composition, i.e. you have the other grammars inside your grammar as members. You also need to call `IncludeGrammar` in your grammar's constructor.
+
+MyPL grammar:
 
 ```c#
 using D = MyPL.DomainDefinitions;
@@ -109,14 +115,16 @@ namespace MyPL
         }
         
         public readonly BnfTerms B;
+        public readonly MyExpression.Grammar.BnfTerms BE;
         
         public Grammar()
             : base(new MyPL.Domain())
         {
-            B = new BnfTerms(new TerminalFactoryS(this));
-
             myExpressionGrammar = new MyExpression.Grammar(new MyExpression.Domain());
             IncludeGrammar(myExpressionGrammar);
+
+            B = new BnfTerms(new TerminalFactoryS(this));
+            BE = myExpressionGrammar.B;
             
             this.Root = B.Program;
 
@@ -129,7 +137,7 @@ namespace MyPL
                 + B.Name.BindTo(LocalVariable, t => t.Name)
                 + B.COLON
                 + B.Type.BindTo(LocalVariable, t => t.Type)
-                + (B.LET + myExpressionGrammar.B.Expression)            // reuse of other grammar
+                + (B.LET + BE.Expression)                               // reuse of MyExpression grammar
                     .QRef().BindTo(LocalVariable, t => t.InitValue)
                 ;
 
@@ -148,7 +156,7 @@ namespace MyExpression
 {
     public class Formatter : Sarcasm.Unparsing.Formatter
     {
-        private readonly BnfTerms B;
+        private readonly Grammar.BnfTerms B;
 
         public Formatter(Grammar grammar)
             : base(grammar)
@@ -168,14 +176,14 @@ namespace MyPL
 {
     public class Formatter : Sarcasm.Unparsing.Formatter
     {
-        private readonly BnfTerms B;
-        private readonly BnfTerms BE;
+        private readonly Grammar.BnfTerms B;
+        private readonly MyExpression.Grammar.BnfTerms BE;
 
-        public Formatter(Grammar grammarMyPL, MyExpression.Grammar grammarMyExpression)
+        public Formatter(Grammar grammarMyPL)
             : base(grammar)
         {
             this.B = grammarMyPL.B;
-            this.BE = grammarMyExpression.B;
+            this.BE = grammarMyPL.BE;
         }
     }
 
