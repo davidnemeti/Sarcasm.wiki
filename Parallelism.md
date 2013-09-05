@@ -45,3 +45,5 @@ We can also estimate the efficiency if we calculate the efficiency by Amdahl's l
 <img src="http://latex.codecogs.com/gif.latex?E_n = \frac{\frac{1}{(1-P) + \frac{P}{n}}}{n} = \frac{1}{(1-P)n + P} = \frac{3}{n + 2}" border="0"/>
 
 Of course, due to the sequential part, the efficiency approaches zero as *n* increases.
+
+If you are interested in a demo application that has been created to demonstrate what Irony and Sarcasm are together capable of, continue with [[Mystique]].

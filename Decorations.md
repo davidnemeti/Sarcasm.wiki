@@ -150,7 +150,7 @@ protected override IDecoration GetDecoration(Utoken utoken, UnparsableAst target
 
 This is a short version of the "Crazy syntax highlight" that can be found in [MiniPL's GrammarP](../tree/master/MiniPL/MiniPL/Grammars/GrammarP.cs). The crazy syntax highlight looks like this (this is printscreen of [Mystique](http://mystique.azurewebsites.net/)):
 
-![Crazy syntax highlight](Mystique.png "Crazy syntax highlight")
+![Crazy syntax highlight](Mystique-crazy.png "Crazy syntax highlight")
 
 ## Decoration connectors
 Of course, you wrote your formatter because you would like to enjoy the nice colours, fonts etc. in your application which is written for a specific platform. Thus, you need to convert these platform independent decorations to platform specific decoration. The easiest way to do this is to write a DecorationConnector which does that conversion (e.g. a DecorationConnector for WPF, and then you can use this decoration connector for every portable grammars/formatters you use in your WPF applications).
