@@ -6,7 +6,7 @@ The **bnfterm's type** is simply its conventional type, which is a subclass of t
 
 The **bnfterm's domain type** is only valid for those bnfterms which types implement Sarcasm's IBnfiTerm interface. In this case the domain type of a bnfterm means the type of the AST value its AST builder creates.
 
-A domain-grammar binding has a *declaring type*, a *member type* and a *value type* as generic parameters. The *value type* is the domain type of the bound bnfterm, the *member type* is the type of the member (property or field) in the domain to which the bnfterm is bound to, and the *declaring type* is the type of the declaring type of the member in the domain.
+A **typesafe domain-grammar binding** has a *declaring type*, a *member type* and a *value type* as generic parameters. The *value type* is the domain type of the bound bnfterm, the *member type* is the type of the member (property or field) in the domain to which the bnfterm is bound to, and the *declaring type* is the type of the declaring type of the member in the domain.
 
 When a domain-grammar binding is typesafe, it assures that the value type matches the member type (or the value type is derived from the member type), and assures that the declaring type matches the domain type of the bnfterm at the left side of the grammar rule (see examples for better understanding).
 

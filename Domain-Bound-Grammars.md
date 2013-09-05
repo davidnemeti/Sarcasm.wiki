@@ -1,4 +1,4 @@
-Now that we see what the weak points of the conventional grammars defined in Irony, let's try to eliminate the first weak point: indices. To do that we introduce the concept of *domain-grammar bindings*.
+Now that we see what the weak points of conventional grammars, let's try to eliminate the first weak point: indices. To do that we introduce the concept of *domain-grammar bindings*.
 
 A specific **domain-grammar binding** is a bidirectional relationship between a specific bnfterm and a specific member (field or property) of a domain type. 
 
@@ -19,9 +19,9 @@ using D = MyExpression.DomainDefinitions;
 
 namespace MyExpression
 {
-    public class TypelessGrammar : Sarcasm.GrammarAst.Grammar
+    public class DomainBoundGrammar : Sarcasm.GrammarAst.Grammar
     {
-        public TypelessGrammar()
+        public DomainBoundGrammar()
             : base(new MyExpression.Domain())    // the grammar needs the domain specific settings while building the AST
         {
             var TerminalFactoryS = new TerminalFactoryS(this);
