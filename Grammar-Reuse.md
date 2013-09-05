@@ -1,0 +1,186 @@
+It can happen that you have a domain and a grammar, and you want to reuse them in another domain and grammar which are supersets of the formers. E.g. a programming language domain can use an expression domain (note that MiniPL grammar does not reuse Expr grammar, because MiniPL grammar not a strict superset of Expr grammar because of the changed grammar rules related to expressions; thus only MiniPL domain reuse the Expr domain).
+
+MyExpression domain:
+
+```c#
+namespace MyExpression
+{
+    public class Domain : Sarcasm.DomainCore.Domain<DomainDefinitions.Expression> { }
+
+    namespace DomainDefinitions
+    {
+        public abstract class Expression
+        {
+        }
+        
+        // etc.
+    }
+}
+```
+
+The reuse of a domain is simple, just use the definitions in MyPL domain.
+
+```c#
+using DE = MyExpression.DomainDefinitions;
+
+namespace MyPL
+{
+    public class Domain : Sarcasm.DomainCore.Domain<DomainDefinitions.Program> { }
+
+    namespace DomainDefinitions
+    {
+        public class Program
+        {
+            // ...
+        }
+
+        // ...
+        
+        public class LocalVariable
+        {
+            public Name Name { get; set; }
+            public Type Type { get; set; }
+            [Optional]
+            public DE.Expression InitValue { get; set; }    // reuse of other domain
+        }
+
+        // etc.
+    }
+}
+```
+
+```c#
+using DE = MyExpression.DomainDefinitions;
+
+namespace MyExpression
+{
+    public class Grammar : Sarcasm.GrammarAst.Grammar<DE.Expression>
+    {
+        public class BnfTerms
+        {
+            public readonly BnfiTermRecord<DE.Expression> Expression = new BnfiTermChoice<DE.Expression>();
+
+            internal BnfTerms(TerminalFactoryS TerminalFactoryS)
+            {
+                // ...
+            }
+        }
+        
+        public readonly BnfTerms B;
+        
+        public Grammar()
+            : base(new MyExpression.Domain())
+        {
+            B = new BnfTerms(new TerminalFactoryS(this));
+            
+            this.Root = B.Expression;
+
+            B.Expression.SetRuleOr(
+                // ...
+                );
+            
+            // etc.
+        }
+    }
+}
+```
+
+You can reuse one or more grammars by composition, i.e. you have the other grammars inside your grammar as members. You also need to call `IncludeGrammar` in your grammar's constructor:
+
+```c#
+using D = MyPL.DomainDefinitions;
+using DE = MyExpression.DomainDefinitions;
+
+namespace MyPL
+{
+    public class Grammar : Sarcasm.GrammarAst.Grammar<D.Program>
+    {
+        private MyExpression.Grammar myExpressionGrammar;
+        
+        public class BnfTerms
+        {
+            BnfiTermRecord<D.Program> Program = new BnfiTermRecord<D.Program>();
+            BnfiTermRecord<D.LocalVariable> LocalVariable = new BnfiTermRecord<D.LocalVariable>();
+
+            internal BnfTerms(TerminalFactoryS TerminalFactoryS)
+            {
+                // ...
+            }
+        }
+        
+        public readonly BnfTerms B;
+        
+        public Grammar()
+            : base(new MyPL.Domain())
+        {
+            B = new BnfTerms(new TerminalFactoryS(this));
+
+            myExpressionGrammar = new MyExpression.Grammar(new MyExpression.Domain());
+            IncludeGrammar(myExpressionGrammar);
+            
+            this.Root = B.Program;
+
+            B.Program.Rule =
+                // ...
+                ;
+            
+            B.LocalVariable.Rule =
+                B.VAR
+                + B.Name.BindTo(LocalVariable, t => t.Name)
+                + B.COLON
+                + B.Type.BindTo(LocalVariable, t => t.Type)
+                + (B.LET + myExpressionGrammar.B.Expression)            // reuse of other grammar
+                    .QRef().BindTo(LocalVariable, t => t.InitValue)
+                ;
+
+            // etc.
+        }
+    }
+}
+```
+
+You can reuse formatters as well.
+
+MyExpression formatter:
+
+```c#
+namespace MyExpression
+{
+    public class Formatter : Sarcasm.Unparsing.Formatter
+    {
+        private readonly BnfTerms B;
+
+        public Formatter(Grammar grammar)
+            : base(grammar)
+        {
+            this.B = grammar.B;
+        }
+    }
+    
+    // ...
+}
+```
+
+MyPL formatter:
+
+```c#
+namespace MyPL
+{
+    public class Formatter : Sarcasm.Unparsing.Formatter
+    {
+        private readonly BnfTerms B;
+        private readonly BnfTerms BE;
+
+        public Formatter(Grammar grammarMyPL, MyExpression.Grammar grammarMyExpression)
+            : base(grammar)
+        {
+            this.B = grammarMyPL.B;
+            this.BE = grammarMyExpression.B;
+        }
+    }
+
+    // ...
+}
+```
+
+If you are interested in a demo application that has been created to demonstrate what Irony and Sarcasm are together capable of, continue with [[Mystique]].

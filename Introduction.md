@@ -19,7 +19,7 @@ Let's define a very simple expression domain:
 namespace MyExpression
 {
     // This class represents the domain, specifies its root, and may define domain specific settings.
-    public class Domain : Sarcasm.DomainCore.Domain<Expression> { }
+    public class Domain : Sarcasm.DomainCore.Domain<DomainDefinitions.Expression> { }
 
     // the following types are the definitions in the domain
     namespace DomainDefinitions

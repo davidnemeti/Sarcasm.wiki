@@ -46,4 +46,4 @@ We can also estimate the efficiency if we calculate the efficiency by Amdahl's l
 
 Of course, due to the sequential part, the efficiency approaches zero as *n* increases.
 
-If you are interested in a demo application that has been created to demonstrate what Irony and Sarcasm are together capable of, continue with [[Mystique]].
+If you are interested in how to reuse grammars, continue with [[Grammar Reuse]].

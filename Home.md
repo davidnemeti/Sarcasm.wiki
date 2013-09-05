@@ -11,4 +11,5 @@
   - [[Decorations]]
   - [[Lazy Evaluation]]
   - [[Parallelism]]
+- [[Grammar Reuse]]
 - [[Mystique]]
