@@ -1,10 +1,10 @@
 Sarcasm has two versions:
-- .NET Framework 4.5 (Sarcasm.dll)
-- PCL with profile 158 (.NET Framework 4.5, Silverlight 5, Windows Phone 8, .NET for Windows Store apps, Mono for Android, MonoTouch)
+- Sarcasm.dll - .NET Framework 4.5
+- Sarcasm.PCL.dll - [Portable Class Library](http://msdn.microsoft.com/en-us/library/vstudio/gg597391%28v=vs.110%29.aspx) (PCL) with profile 158 (.NET Framework 4.5, Silverlight 5, Windows Phone 8, .NET for Windows Store apps, Mono for Android, MonoTouch)
 
 The recommended version is the PCL version even for .NET 4.5, since the WPF and Forms decoration connectors work only with the PCL version.
 
-To use the PCL version with Xamarin.Android you should create a file called "MonoAndroid.xml" in the "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETPortable\v4.0\Profile\Profile158\SupportedFrameworks\" directory with the following content:
+To use the PCL version with *Xamarin.Android* you should create a file called *"MonoAndroid.xml"* in the *"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETPortable\v4.0\Profile\Profile158\SupportedFrameworks\"* directory with the following content:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?> 
@@ -17,7 +17,7 @@ To use the PCL version with Xamarin.Android you should create a file called "Mon
 />
 ```
 
-To use the PCL version with Xamarin.iOS you should create a file called "MonoTouch.xml" in the "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETPortable\v4.0\Profile\Profile158\SupportedFrameworks\" directory with the following content:
+To use the PCL version with *Xamarin.iOS* you should create a file called *"MonoTouch.xml"* in the *"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETPortable\v4.0\Profile\Profile158\SupportedFrameworks\"* directory with the following content:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?> 
