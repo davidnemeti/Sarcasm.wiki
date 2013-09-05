@@ -238,6 +238,21 @@ NamespaceName.Rule =
     );
 ```
 
+Or you can omit the unparse-by-inverse parameter:
+
+```
+NamespaceName.Rule =
+    IDENTIFIER
+    .PlusList(DOT)
+    .ConvertValue(_identifiers => new NameRef(string.Join(DOT.Text, _identifiers)));
+```
+
+but in this case you will get a warning by the compiler, unless you disable it with a `#pragma` (it is the best to put this to the beginning of your grammar, once):
+
+```
+#pragma warning disable 618
+```
+
 ## QRef and QVal
 These are not types, but methods with `BnfTermConversion` as return type.
 
@@ -413,6 +428,22 @@ Return.Rule =
     + Expression.BindTo(Return, t => t.Value)
     + Expression.NoAst(NoUnparseByInverseCreatorFromNoAst<DE.Expression>())     // parse an expression but abandon it
     ;
+```
+
+Or you can omit the unparse-by-inverse parameter:
+
+```
+Return.Rule =
+    RETURN
+    + Expression.BindTo(Return, t => t.Value)
+    + Expression.NoAst()     // parse an expression but abandon it
+    ;
+```
+
+but in this case you will get a warning by the compiler, unless you disable it with a `#pragma`:
+
+```
+#pragma warning disable 618
 ```
 
 We have finished the discussion of the grammar and the AST building. You can find a complete, working [MiniPL example](../tree/master/MiniPL/MiniPL) in the MiniPL project. You can find there a MiniPL domain, and two grammars for it: GrammarC and GrammarP, which are a C-like and a Pascal-like grammars for MiniPL domain, respectively.
