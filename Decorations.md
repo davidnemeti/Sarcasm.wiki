@@ -148,7 +148,7 @@ protected override IDecoration GetDecoration(Utoken utoken, UnparsableAst target
 }
 ```
 
-This is a short version of the "Crazy syntax highlight" that can be found in [MiniPL's GrammarP](../tree/master/MiniPL/MiniPL/Grammars/GrammarP.cs). The crazy syntax highlight look like this:
+This is a short version of the "Crazy syntax highlight" that can be found in [MiniPL's GrammarP](../tree/master/MiniPL/MiniPL/Grammars/GrammarP.cs). The crazy syntax highlight looks like this (this is printscreen of [Mystique](http://mystique.azurewebsites.net/)):
 
 ![Crazy syntax highlight](Mystique.png "Crazy syntax highlight")
 
