@@ -20,14 +20,14 @@ Note, that there is no need to write a separate unparsing code (except the inver
 ## The result of unparsing
 The unparser converts structure to text, however, the result of unparsing is not a `string` containing the text, but rather a sequence of `utokens` (`IEnumerable<Utoken>`). These utokens are similar to the tokens in the parser, they are actually words and punctuations. They hold references to the object in the AST and the bnfterm they came from, which can be useful if you want to use the unparser in an editor. Decorations (syntax highlight) are decorated onto utokens as well.
 
-```
+```c#
 Unparser unparser = new Unparser(grammar);
 IEnumerable<Utoken> unparsedUtokens = unparser.Unparse(expression);
 ```
 
 Of course, it you just want to get the text, it's easy:
 
-```
+```c#
 Unparser unparser = new Unparser(grammar);
 IEnumerable<Utoken> unparsedUtokens = unparser.Unparse(expression);
 string unparsedText = unparsedUtokens.AsText(unparser);
@@ -35,7 +35,7 @@ string unparsedText = unparsedUtokens.AsText(unparser);
 
 or simply:
 
-```
+```c#
 Unparser unparser = new Unparser(grammar);
 string unparsedText = unparser.Unparse(expression).AsText(unparser);
 ```
@@ -49,7 +49,7 @@ The choice can be done automatically by the unparser, and most of the time it wo
 #### BnfiTermRecord
 The unparser examines the AST object and tries to match the members of the object to their bound bnfterms. The best match wins.
 
-```
+```c#
 var If = new BnfiTermRecord<D.If>();
 
 If.Rule =
@@ -76,7 +76,7 @@ E.g. if we have an `"if (true) then return 0;"` as parsed AST value, then the un
 #### BnfiTermChoice
 If the type of the AST value is not equal to the domain type of the `BnfiTermChoice`, then that bnfterm is going to win at right side, which domain type is closer to the type of the AST value in the inheritance chain (otherwise the unparser will go deeper to make its decision):
 
-```
+```c#
 var Expression = new BnfiTermChoice<DE.Expression>();
 var BinaryExpression = new BnfiTermRecord<DE.BinaryExpression>();
 var UnaryExpression = new BnfiTermRecord<DE.UnaryExpression>();
@@ -98,7 +98,7 @@ If the `BnfiTermConversion` has a specific value assigned to it, then the choice
 ##### Normal way
 Here the domain types of the bnfterms (`BinaryOperator`, `ADD_OP`, `SUB_OP`, `DIV_OP`) are all `DE.BinaryOperator`, so the unparser cannot choose by `BnfiTermChoice`, so it goes down to the `BnfiTermConversions` at right side of the grammar rule:
 
-```
+```c#
 BnfiTermConversion<DE.BinaryOperator> ADD_OP = TerminalFactoryS.CreateKeyTerm("+", DE.BinaryOperator.Add);
 BnfiTermConversion<DE.BinaryOperator> SUB_OP = TerminalFactoryS.CreateKeyTerm("-", DE.BinaryOperator.Sub);
 BnfiTermConversion<DE.BinaryOperator> MUL_OP = TerminalFactoryS.CreateKeyTerm("*", DE.BinaryOperator.Mul);
@@ -114,7 +114,7 @@ So if we have a `DE.BinaryOperator.Sub` AST value, the unparser will choose the 
 ##### Yield utokens directly
 You can decide to yield utokens directly for a certain `BnfiTermConversion`. So instead of this (which yields utokens for each namespace part and each dot character):
 
-```
+```c#
 NamespaceName.Rule =
     IDENTIFIER
     .PlusList(DOT)
@@ -126,7 +126,7 @@ NamespaceName.Rule =
 
 you could write this (which will yield only one utoken for the whole namespace string):
 
-```
+```c#
 NamespaceName.Rule =
     IDENTIFIER
     .PlusList(DOT)
@@ -148,7 +148,7 @@ So if you return a non-null number then this number will be compared to other no
 
 This feature is used by Sarcasm' JsonGrammar where the `NUMBER` is a typeless numberliteral, thus its domain type is `object`. The problem is that we only want to unparse an `object` as numberliteral if the `object` is an `int` or `double`. The other problematic situation is when we have the `null` value, in this case we want to unparse it as a `null` constant.
 
-```
+```c#
 Object.Rule =
     NUMBER + SetUnparsePriority((astValue, childAstValues) => astValue is int || astValue is double ? (int?)1 : null)
     |
@@ -191,7 +191,7 @@ Regarding the precedences and associativities there are two main ways of definin
 ### Implicit precedence and associativity
 The precedence and associativity of the operators are implicitly coded into the grammar by the "*depth*" and *order* of the bnfterms (domain-grammar bindings are omitted for brevity):
 
-```
+```c#
 Expression.Rule =
     Expression + ADD_OP + Term
     |
@@ -222,7 +222,7 @@ In this case the unparser (just as the parser) can do its job without further in
 ### Explicit precedence and associativity
 The precedence and associativity of the operators are explicitly given as an extra information to the grammar (domain-grammar bindings are omitted for brevity):
 
-```
+```c#
 Expression.Rule =
     Expression + ADD_OP + Expression
     |
@@ -245,7 +245,7 @@ RegisterOperators(30, Associativity.Right, POW_OP);
 
 In this case the unparser (just as the parser) needs the extra information provided by `RegisterOperators` to do its job and **properly parenthesize** the expressions. However, the unparser needs another extra information to know whether what are the **parentheses keyterms** that belong to `Expression` bnfterm. This can be done by overriding the `GetUnparseControl` method in the grammar, and creating a `ParenthesizedExpression` to provide the information for the unparser:
 
-```
+```c#
 protected override UnparseControl GetUnparseControl()
 {
     return UnparseControl.Create(

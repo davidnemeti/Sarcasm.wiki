@@ -2,7 +2,7 @@ To discuss reference handling, let's see an example of a *function definition* a
 
 In the domain:
 
-```
+```c#
 public class Program
 {
     public Name Name { get; set; }
@@ -77,7 +77,7 @@ In fact, we are doing something like that by introducing the typesafe `Sarcasm.D
 
 In the domain:
 
-```
+```c#
 public class Program
 {
     public Name Name { get; set; }
@@ -105,7 +105,7 @@ public class FunctionCall : Statement
 
 In the grammar:
 
-```
+```c#
 var Program = new BnfiTermRecord<D.Program>();
 var Function = new BnfiTermRecord<D.Function>();
 var Statement = new BnfiTermChoice<D.Statement>();
@@ -150,7 +150,7 @@ FunctionReference.Rule =
 
 Although using `Reference` needs modifications in your domain (or that you define your domain slightly differently than otherwise), but actually it's more expressive than using pure C# references. If you look at the old domain, you can see this:
 
-```
+```c#
 public class Program
 {
     public Name Name { get; set; }
@@ -168,7 +168,7 @@ Both `FunctionCall`'s `FunctionReference` property and an item of `Program`'s `F
 
 In C# we have only references, therefore the two roles cannot be distinguished. However, we can still express that they are different by using the `Reference` type (which might have been given the name "*Association*", but that's just a matter of terminology):
 
-```
+```c#
 public class Program
 {
     public Name Name { get; set; }

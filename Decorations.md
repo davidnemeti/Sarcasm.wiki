@@ -7,7 +7,7 @@ Therefore Sarcasm provide a bunch of decoration keys and types (they are almost 
 
 The predefined decoration keys can be found in the `DecorationKey` class (of course, you can define your own decoration keys, if you wish):
 
-```
+```c#
 public static class DecorationKey
 {
     public static DecorationKey<FontFamily> FontFamily { get; private set; }
@@ -45,7 +45,7 @@ Using these decoration keys and decoration types you can keep your formatter por
 ## GetDecoration
 To decorate utokens you need to override the `GetDecoration` method in your formatter, and return the decoration. Beside the utoken, you also get an `UnparsableAst` parameter, which is not null if the utoken is an `UtokenText` (i.e. not an `UtokenIndent` and not an `UtokenWhitespace`). You can also use the utoken's `Discriminator` property which can be set by you if you directly yields utokens in a BnfiTermConversion in your grammar, or is set by Sarcasm to a predefined value (these values can be found in the `Formatter` base class):
 
-```
+```c#
 public static Discriminator CommentContent { get; private set; }
 public static Discriminator CommentStartSymbol { get; private set; }
 public static Discriminator CommentEndSymbol { get; private set; }
@@ -66,7 +66,7 @@ public static Discriminator NumberLiteralTypeModifierSuffix { get; private set; 
 
 So, let's write a crazy decoration, where give different decoration to comment contents, comment end symbols, string literal start symbols, utokens that comes from `if` (which means the `if`, `then`, `else` keywords and the parentheses of `if`) and special decoration for the `if`'s left parenthesis, `program` keyword, and different decoration for even and odd number literals:
 
-```
+```c#
 protected override IDecoration GetDecoration(Utoken utoken, UnparsableAst target)
 {
     var decoration = base.GetDecoration(utoken, target);

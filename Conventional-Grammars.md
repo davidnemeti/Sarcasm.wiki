@@ -4,7 +4,7 @@ We are going to use the same simple expression domain as in the introduction, so
 
 So let's see how you can define a grammar and AST builder code for this domain in Irony:
 
-```
+```c#
 using System;
 using Irony;
 using Irony.Ast;
@@ -109,7 +109,7 @@ Note that when defining your terminals and nonterminals (in Irony they are calle
 ## Weak points
 Now there are two main weak points here. Let's take binaryExpression for example:
 
-```
+```c#
 binaryExpression.Rule = expression + binaryOperator + expression;
 ```
 
@@ -119,7 +119,7 @@ The parser, when parses an expression followed by a binary operator followed by 
 
 Let's see the AST builder code:
 
-```
+```c#
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode =
     new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[0].AstNode, ...
 ```
@@ -129,13 +129,13 @@ We have to use indices to access child node in the parse tree, although for a sp
 
 If we change the rule so that it affects the order of bnfterms, then we also need to change AST builder code. We are not protected from typos either.
 
-```
+```c#
 // run time error (index error: ArgumentOutOfRangeException)
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) => parseNode.AstNode =
     new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[5].AstNode, ...
 ```
 
-```
+```c#
 // run time error when building the AST
 KeyTerm BIN_OP_PREFIX = ToTerm("operator");
 binaryExpression.Rule = expression + BIN_OP_PREFIX + binaryOperator + expression;
@@ -146,12 +146,12 @@ Since we have no domain types in the grammar, we cannot know that the 0th child 
 
 Although when we build that AST subtree for the 0th child node, e.g. when we created a `D.BinaryExpression` or `D.NumberLiteral` object, then we have its type in our hand, and knew that its type is `D.Expression`. But then we lost its type and now we are dealing with objects in the parse tree, and all we know about them that they types are System.Object.
 
-```
+```c#
 // run time error (domain type error: InvalidCastException)
 new D.BinaryExpression() { Term1 = (D.Expression)parseNode.ChildNodes[1].AstNode, ...
 ```
 
-```
+```c#
 // run time error when building the AST using this as child node (domain type error: InvalidCastException)
 var binaryExpression = new NonTerminal("binaryExpression", (context, parseNode) =>
     parseNode.AstNode = D.BinaryOperator.Add);

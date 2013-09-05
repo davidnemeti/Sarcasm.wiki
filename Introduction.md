@@ -15,7 +15,7 @@ These features and concepts are going to be detailed later. But first let's see 
 ### Domain
 Let's define a very simple expression domain:
 
-```
+```c#
 namespace MyExpression
 {
     // This class represents the domain, specifies its root, and may define domain specific settings.
@@ -55,7 +55,7 @@ namespace MyExpression
 ### Grammar
 Now let's define a grammar for this domain. Note that this is not just a simple grammar definition, it also contains *domain-grammar bindings* (`BindTo` methods). Also note that the grammar (terminals and nonterminals) and the domain-grammar bindings are both typesafe.
 
-```
+```c#
 using D = MyExpression.DomainDefinitions;
 
 namespace MyExpression
@@ -120,7 +120,7 @@ Since we don't need to work with a typeless parse tree, don't need to index its 
 ### Usage
 Now let's use what we have, and parse a simple expression from text, then unparse it back to text:
 
-```
+```c#
 using MyExpression.DomainDefinitions;
 using Sarcasm.Parsing;
 using Sarcasm.Unparsing;

@@ -6,7 +6,7 @@ A grammar is a **domain-bound grammar** if it uses domain-grammar bindings.
 
 Here is the improved version of the conventional grammar, which is now a domain-bound grammar using Sarcasm domain-grammar bindings:
 
-```
+```c#
 using System;
 using Irony;
 using Irony.Ast;

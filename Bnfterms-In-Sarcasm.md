@@ -14,7 +14,7 @@ The domain type must have a public parameterless constructor, the bound fields s
 In the domain-grammar bindings the value type matches the member type (or the value type is derived from the member type), and the declaring type matches the domain type of the bnfterm at the left side of the grammar rule.
 
 ### Example
-```
+```c#
 var While = new BnfiTermRecord<D.While>();
 
 While.Rule =
@@ -30,7 +30,7 @@ While.Rule =
 In this rule we bind `Expression` bnfterm to `D.While.Condition` property, and `Statement` to `D.While.Body`.
 
 ### Example 2
-```
+```c#
 var BinaryExpression = new BnfiTermRecord<DE.BinaryExpression>();
 
 BinaryExpression.Rule =
@@ -45,7 +45,7 @@ In this rule we bind the first `Expression` bnfterm to `D.BinaryExpression.Term1
 ### Example 3
 Of course, you can use the "logical or" (`|`) operator if needed:
 
-```
+```c#
 var If = new BnfiTermRecord<D.If>();
 
 If.Rule =
@@ -74,14 +74,14 @@ This should be used when you just have to "fork" your grammar rule. This is the 
 The domain type of the bnfterms at the right side of the rule has to match the domain type of the `BnfTermChoice`, or has to be a descendant of the domain type of `BnfTermChoice`.
 
 ### Example
-```
+```c#
 var BinaryOperator = new BnfiTermChoice<DE.BinaryOperator>();
 
 BinaryOperator.Rule = ADD_OP | SUB_OP | MUL_OP | DIV_OP | POW_OP;
 ```
 
 ### Example 2
-```
+```c#
 var Expression = new BnfiTermChoice<DE.Expression>();
 
 Expression.SetRuleOr(
@@ -105,7 +105,7 @@ It transforms typesafe items into a typesafe collection.
 
 ### Example
 
-```
+```c#
 var Statements = new BnfiTermCollection<List<D.Statement>, D.Statement>();
 
 Statements.Rule = Statement.PlusList();   // one or more statements
@@ -114,7 +114,7 @@ Statements.Rule = Statement.StarList();   // zero or more statements
 
 ### Example 2
 
-```
+```c#
 var Arguments = new BnfiTermCollection<List<D.Argument>, D.Argument>();
 
 Arguments.Rule = Argument.PlusList(COMMA);   // one or more arguments separated by commas
@@ -124,7 +124,7 @@ Arguments.Rule = Argument.StarList(COMMA);   // zero or more arguments separated
 ### Example 3
 Most of the time you might not want to define a separate `BnfiTermCollection` variable. If you don't need it, you don't have to, so you can handle collections in a more concise way:
 
-```
+```c#
 FunctionCall.Rule =
     FunctionReference.BindTo(FunctionCall, t => t.FunctionReference)
     + LEFT_PAREN
@@ -139,7 +139,7 @@ Note, that we didn't have to deal with domain types here, `StarList`/`PlusList` 
 This just a simple keyterm terminal type derived from Irony's `KeyTerm`. (It is needed to be used instead of Irony's `KeyTerm` due to the implementation of Sarcasm's type system.)
 
 ### Example
-```
+```c#
 BnfiTermKeyTerm __ADD_OP = ToTerm("+");
 ```
 
@@ -156,27 +156,27 @@ When converting a typesafe bnfterm with domain type `T1` to a typesafe bnfterm w
 ### Example
 Introduce a specific domain value for a specific keyterm:
 
-```
+```c#
 BnfiTermKeyTerm __ADD_OP = ToTerm("+");
 BnfiTermConversion<DE.BinaryOperator> ADD_OP = __ADD_OP.IntroValue(DE.BinaryOperator.Add);
 ```
 
 Of course, you do not have to define a separate variable for the actual keyterm, so you can write this:
 
-```
+```c#
 BnfiTermConversion<DE.BinaryOperator> ADD_OP = ToTerm("+").IntroValue(DE.BinaryOperator.Add);
 ```
 
 There is a shortcut for this, so you can write this too:
 
-```
+```c#
 BnfiTermConversion<DE.BinaryOperator> ADD_OP = TerminalFactoryS.CreateKeyTerm("+", DE.BinaryOperator.Add);
 ```
 
 ### Example 2
 Introduce an Irony-terminal into Sarcasm's world:
 
-```
+```c#
 BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroValue<string>(
     (context, parseNode) => (string)parseNode.FindToken().Value,
     IdentityFunction,
@@ -186,20 +186,20 @@ BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroValue<
 
 There is a shortcut for this, so you can write this too:
 
-```
+```c#
 BnfiTermConversion<string> IDENTIFIER = new IdentifierTerminal(name).IntroIdentifier();
 ```
 
 Or this:
 
-```
+```c#
 BnfiTermConversion<string> IDENTIFIER = TerminalFactoryS.CreateIdentifier();
 ```
 
 ### Example 3
 Convert a Sarcasm-bnfterm into another Sarcasm-bnfterm:
 
-```
+```c#
 var NameRef = new BnfiTermConversion<NameRef>();
 
 NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), _nameRef => _nameRef.Value);
@@ -207,14 +207,14 @@ NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), 
 
 We have to use `BnfiTermConversion` here instead of `BnfiTermRecord`, because `NameRef` does not have a public parameterless constructor. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
 
-```
+```c#
 NameRef.Rule = IDENTIFIER.ConvertValue(_identifier => new NameRef(_identifier), NoUnparseByInverse<NameRef, string>());
 ```
 
 ### Example 4
 Convert a Sarcasm-bnfterm into another Sarcasm-bnfterm:
 
-```
+```c#
 var NamespaceName = new BnfiTermConversion<NameRef>();
 
 NamespaceName.Rule =
@@ -228,7 +228,7 @@ NamespaceName.Rule =
 
 We have to use `BnfiTermConversion` here instead of `BnfiTermRecord`, because in `NameRef` we do not want to store a list of identifiers (list of strings), but we want to store it in a single string with dot characters as separators. Note, that we also specified the inverse conversion for the unparser. If you do not want to specify the inverse conversion, you have to write this:
 
-```
+```c#
 NamespaceName.Rule =
     IDENTIFIER
     .PlusList(DOT)
@@ -240,7 +240,7 @@ NamespaceName.Rule =
 
 Or you can omit the unparse-by-inverse parameter:
 
-```
+```c#
 NamespaceName.Rule =
     IDENTIFIER
     .PlusList(DOT)
@@ -249,7 +249,7 @@ NamespaceName.Rule =
 
 but in this case you will get a warning by the compiler, unless you disable it with a `#pragma` (it is the best to put this to the beginning of your grammar, once):
 
-```
+```c#
 #pragma warning disable 618
 ```
 
@@ -261,7 +261,7 @@ These are not types, but methods with `BnfTermConversion` as return type.
 ### Example
 If you want to be more concise when defining the grammar rule for your `if` you can write:
 
-```
+```c#
 var If = new BnfiTermRecord<D.If>();
 
 If.Rule =
@@ -282,7 +282,7 @@ This is the equivalent of Irony's `ConstantTerminal`. This represents a set of c
 The type of the constant values should match the domain type of the `BnfTermConstant`.
 
 ### Example
-```
+```c#
 var BOOL_CONSTANT = new BnfiTermConstant<bool>()
 {
     { "True", true },
@@ -296,7 +296,7 @@ It has two roles. The first role is when you just want to use an extra bnfterm i
 ### Example
 First role:
 
-```
+```c#
 var Key = new BnfiTermCopy<string>();
 
 Key.Rule = STRING;
@@ -305,7 +305,7 @@ Key.Rule = STRING;
 ### Example 2
 Second role: let's say that instead of this `if` representation in the domain:
 
-```
+```c#
 public class If : Statement
 {
     public DE.Expression Condition { get; set; }
@@ -317,7 +317,7 @@ public class If : Statement
 
 we have this one:
 
-```
+```c#
 public class If : Statement
 {
     public DE.Expression Condition { get; set; }
@@ -332,7 +332,7 @@ public class IfElse : If
 
 Then instead of this grammar rule:
 
-```
+```c#
 var If = new BnfiTermRecord<D.If>();
 
 If.Rule =
@@ -348,7 +348,7 @@ If.Rule =
 
 we have these ones:
 
-```
+```c#
 var If = new BnfiTermRecord<D.If>();
 var IfElse = new BnfiTermRecord<D.IfElse>();
 
@@ -376,7 +376,7 @@ Note, that usually you do not need to use this type of bnfterm.
 ### Example
 If, for some reason, you cannot use Sarcasm's `BnfiTermKeyTerm`:
 
-```
+```c#
 var Return = new BnfiTermRecord<D.Return>();
 BnfiTermKeyTerm RETURN = TerminalFactoryS.CreateKeyTerm("return");
 
@@ -388,7 +388,7 @@ Return.Rule =
 
 but you have a Irony's `KeyTerm` instead, then you can write this:
 
-```
+```c#
 var Return = new BnfiTermRecord<D.Return>();
 KeyTerm RETURN = ToTerm("return");
 
@@ -402,7 +402,7 @@ Return.Rule =
 
 If you want to throw away the AST of some bnfterms, and you just need the bnfterms to be there in your grammar rule for proper parsing, then you can write this:
 
-```
+```c#
 var Return = new BnfiTermRecord<D.Return>();
 BnfiTermKeyTerm RETURN = TerminalFactoryS.CreateKeyTerm("return");
 
@@ -419,7 +419,7 @@ Note, that due to the fact that there is no AST for the parsed abandoned express
 
 If you do not want to deal with the unparser, you can write this:
 
-```
+```c#
 var Return = new BnfiTermRecord<D.Return>();
 BnfiTermKeyTerm RETURN = TerminalFactoryS.CreateKeyTerm("return");
 
@@ -432,7 +432,7 @@ Return.Rule =
 
 Or you can omit the unparse-by-inverse parameter:
 
-```
+```c#
 Return.Rule =
     RETURN
     + Expression.BindTo(Return, t => t.Value)
@@ -442,7 +442,7 @@ Return.Rule =
 
 but in this case you will get a warning by the compiler, unless you disable it with a `#pragma`:
 
-```
+```c#
 #pragma warning disable 618
 ```
 

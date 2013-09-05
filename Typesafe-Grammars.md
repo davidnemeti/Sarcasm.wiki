@@ -12,7 +12,7 @@ When a domain-grammar binding is typesafe, it assures that the value type matche
 
 Here is the improved version of the typeless domain-bound grammar, which is now a typesafe domain-bound grammar using Sarcasm typesafe domain-grammar bindings:
 
-```
+```c#
 using System;
 using Irony;
 using Irony.Ast;
@@ -83,7 +83,7 @@ namespace MyExpression
 
 Note that due to the typesafety the followings all result in compile time errors:
 
-```
+```c#
 binaryExpression.Rule =
     // domain type of binaryOperator (D.BinaryOperator) does not match with the type of D.BinaryExpression.Term1 (D.Expression)
     binaryOperator.BindTo(binaryExpression, t => t.Term1)

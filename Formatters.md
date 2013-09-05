@@ -4,7 +4,7 @@ The behaviour of the default formatter is that it inserts a space (`Formatter.Wh
 
 You can make your formatter a default formatter for your grammar by overriding the `GetUnparseControl` method in your grammar and returning your formatter:
 
-```
+```c#
 protected override UnparseControl GetUnparseControl()
 {
     return UnparseControl.Create(
@@ -17,7 +17,7 @@ protected override UnparseControl GetUnparseControl()
 
 Or you can just set the formatter for the given unparser instance:
 
-```
+```c#
 unparser.Formatter = new MyFormatter(myGrammar);
 ```
 
@@ -30,7 +30,7 @@ Let's suppose you want a formatter that implements e.g. the Allman indent-style,
 ## Implementing the formatter
 Until now it was enough to define your bnfterm variables inside your grammar constructors, but if you use a formatter in most cases you need to access those bnfterms. In order to do that you should define you bnfterms as public readonly fields/properties in your grammar. In order to separate your bnfterms from the other public member of the grammar the common practice is that you create a separate class called `BnfTerms` inside your grammar class, your bnfterms should be members of this `BnfTerms` class, and your grammar should contain a public readonly member called `B` with type `BnfTerms`:
 
-```
+```c#
 public class GrammarC : Sarcasm.GrammarAst.Grammar<D.Program>
 {
     public class BnfTerms
@@ -115,7 +115,7 @@ The first four are evident, only `NoWhitespace` might need some explanation: it 
 #### GetUtokensAround
 By using this you can control what utokens should be inserted to the left and to the right of the given `UnparsableAst`.
 
-```
+```c#
 protected override void GetUtokensAround(UnparsableAst target,
     out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
 {
@@ -138,7 +138,7 @@ protected override void GetUtokensAround(UnparsableAst target,
 #### GetUtokensBetween
 By using this you can control what utokens should be inserted between the given `UnparsableAst` parameters. `leftTerminalLeaveTarget` is a the left `UnparsableAst` which actually has a `Terminal` inside its `BnfTerm` property, and `rightTarget` is the right `UnparsableAst` which could be a leave or a non-leave node in the parse tree.
 
-```
+```c#
 protected override InsertedUtokens GetUtokensBetween(UnparsableAst leftTerminalLeaveTarget, UnparsableAst rightTarget)
 {
     // no whitespace between a nameref and "(" (typically: function call)
@@ -223,7 +223,7 @@ Most of the time it is not good to keep all the inserted items, so there is a fi
 
 Both in the case of a single `UtokenInsert` or in the case of `InsertedUtokens` (which consist of more `UtokenInsert`s) the `SetPriority` and `SetBehavior` methods can be used:
 
-```
+```c#
 return UtokenInsert.Space().SetPriority(10);
 return UtokenInsert.Space().SetBehavior(Behavior.NonOverridableSkipThrough);
 return UtokenInsert.Space().SetPriority(10).SetBehavior(Behavior.NonOverridableSkipThrough);
@@ -242,7 +242,7 @@ Note that the effect of a new `Indent` and `Unindent` is relative to the effect 
 
 On the other hand, `BlockIndentation.ZeroIndent` is absolute: the indentation will be zero regardless of the ancestors' indentation.
 
-```
+```c#
 protected override BlockIndentation GetBlockIndentation(UnparsableAst leftTerminalLeaveIfAny, UnparsableAst target)
 {
     // indent statement
@@ -257,7 +257,7 @@ protected override BlockIndentation GetBlockIndentation(UnparsableAst leftTermin
 ## Example
 Suppose that we want to implement the Allman, Whitesmiths, Stroustrup and Kernighan&Ritchie indent-style:
 
-```
+```c#
 // Allman
 if (i == 0)
 {
@@ -309,19 +309,19 @@ if (i == 0) {
 
 First we have to define an `enum` for it:
 
-```
+```c#
 public enum IndentStyle { Allman, Whitesmiths, Stroustrup, KernighanAndRitchie }
 ```
 
 Then a public property inside our formatter:
 
-```
+```c#
 public IndentStyle IndentStyle { get; set; }
 ```
 
 Then implement the formatter methods:
 
-```
+```c#
 protected override void GetUtokensAround(UnparsableAst target,
     out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
 {
@@ -373,7 +373,7 @@ protected override BlockIndentation GetBlockIndentation(UnparsableAst leftTermin
 ## Example 2
 Suppose that we want to flatten `if` hierarchies as it is common in editors:
 
-```
+```c#
 // without flattening (because the second 'if-else' is actually inside the 'else' body of the first 'if-else'):
 if (i == 0)
     return 0;
@@ -394,13 +394,13 @@ else
 
 First we have to define a public property inside our formatter:
 
-```
+```c#
 public bool FlattenIfHierarchy { get; set; }
 ```
 
 Then implement the formatter methods:
 
-```
+```c#
 protected override void GetUtokensAround(UnparsableAst target,
     out InsertedUtokens leftInsertedUtokens, out InsertedUtokens rightInsertedUtokens)
 {
