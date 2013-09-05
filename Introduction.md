@@ -163,4 +163,19 @@ public static class TestClass
 
 Note that our grammar, our parser and our parse tree (i.e. the AST value inside the parse tree root node) are all typesafe.
 
+If you would like to get the comments you can do that too:
+
+```c#
+ParseTree<Expression> parseTree = parser.Parse(originalText);
+Document document = parseTree.GetDocument();
+```
+
+`Document` has both the AST and the comments. The comments are associated with the AST nodes, and stored in a separate dictionary inside `Document`.
+
+You can also unparse your AST with comments:
+
+```c#
+string unparsedText = unparser.Unparse(document).AsText(unparser);
+```
+
 If you would like to read more, continue with [[Conventional Grammars]].
