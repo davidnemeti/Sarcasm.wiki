@@ -1,3 +1,5 @@
+You can download the latest version of Sarcasm SDK, Irony SDK and the Decoration Connectors from the [Downloads directory](../tree/master/Downloads).
+
 Sarcasm has two versions:
 - Sarcasm.dll: a Class Library for .NET Framework 4.5
 - Sarcasm.PCL.dll: a [Portable Class Library](http://msdn.microsoft.com/en-us/library/vstudio/gg597391%28v=vs.110%29.aspx) (PCL) for .NET Framework 4.5, Silverlight 5, Windows Phone 8, .NET for Windows Store apps, Mono for Android, MonoTouch (profile 158)
@@ -29,7 +31,5 @@ To use the PCL version with *Xamarin.iOS* you should create a file called *"Mono
     DisplayName="MonoTouch"
 />
 ```
-
-You can download the latest version of Sarcasm SDK, Irony SDK and the Decoration Connectors from the [Downloads directory](../tree/master/Downloads).
 
 If you are interested in a demo application that has been created to demonstrate what Irony and Sarcasm are together capable of, continue with [[Mystique]].
