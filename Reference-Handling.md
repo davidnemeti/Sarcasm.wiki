@@ -1,4 +1,4 @@
-To discuss reference handling, let's see an example of a *function definition* and *function call*. First, we will see a solution which might seem obvious for first sight, but which does not work:
+To discuss reference handling, let's see an example of a *function definition* and *function call*. First, we will see a solution which might seem obvious at first sight, but which does not work:
 
 In the domain:
 
@@ -30,7 +30,7 @@ public class FunctionCall : Statement
 
 In the grammar:
 
-```
+```c#
 var Program = new BnfiTermRecord<D.Program>();
 var Function = new BnfiTermRecord<D.Function>();
 var Statement = new BnfiTermChoice<D.Statement>();
