@@ -1,6 +1,6 @@
 Sarcasm has two versions:
-- Sarcasm.dll: .NET Framework 4.5
-- Sarcasm.PCL.dll: [Portable Class Library](http://msdn.microsoft.com/en-us/library/vstudio/gg597391%28v=vs.110%29.aspx) (PCL) with profile 158 (.NET Framework 4.5, Silverlight 5, Windows Phone 8, .NET for Windows Store apps, Mono for Android, MonoTouch)
+- Sarcasm.dll: a Class Library for .NET Framework 4.5
+- Sarcasm.PCL.dll: a [Portable Class Library](http://msdn.microsoft.com/en-us/library/vstudio/gg597391%28v=vs.110%29.aspx) (PCL) for .NET Framework 4.5, Silverlight 5, Windows Phone 8, .NET for Windows Store apps, Mono for Android, MonoTouch (profile 158)
 
 The recommended version is the PCL version even for .NET 4.5, since the WPF and Forms decoration connectors work only with the PCL version.
 
