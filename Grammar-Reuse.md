@@ -101,8 +101,6 @@ namespace MyPL
 {
     public class Grammar : Sarcasm.GrammarAst.Grammar<D.Program>
     {
-        private MyExpression.Grammar myExpressionGrammar;
-        
         public class BnfTerms
         {
             BnfiTermRecord<D.Program> Program = new BnfiTermRecord<D.Program>();
@@ -113,6 +111,8 @@ namespace MyPL
                 // ...
             }
         }
+        
+        private readonly MyExpression.Grammar myExpressionGrammar;
         
         public readonly BnfTerms B;
         public readonly MyExpression.Grammar.BnfTerms BE;
