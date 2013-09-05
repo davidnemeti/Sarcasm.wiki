@@ -12,4 +12,5 @@
   - [[Lazy Evaluation]]
   - [[Parallelism]]
 - [[Grammar Reuse]]
+- [[Download]]
 - [[Mystique]]
