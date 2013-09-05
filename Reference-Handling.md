@@ -142,7 +142,10 @@ FunctionCall.Rule =
     ;
 
 FunctionReference.Rule =
-    NameRef.ConvertValue(_nameRef => ReferenceFactory.Get<D.Function>(_nameRef), _functionReference => _functionReference.NameRef)
+    NameRef.ConvertValue(
+        _nameRef => ReferenceFactory.Get<D.Function>(_nameRef),     // get the function reference and store the nameref inside
+        _functionReference => _functionReference.NameRef
+        )
     ;
 ```
 
@@ -164,9 +167,9 @@ public class FunctionCall : Statement
 }
 ```
 
-Both `FunctionCall`'s `FunctionReference` property and an item of `Program`'s `Functions` property has the same type `Function`, despite that fact that they are totally different: a program **owns** its functions ([composition](http://en.wikipedia.org/wiki/Object_composition), or [aggregation](http://en.wikipedia.org/wiki/Object_composition#Aggregation), if you like), while a function call only **refers** to a function ([association](http://en.wikipedia.org/wiki/Association_%28object-oriented_programming%29)).
+Both `FunctionCall`'s `FunctionReference` property and an item of `Program`'s `Functions` property has the same type `Function`, despite the fact that they are totally different: a program **owns** its functions ([composition](http://en.wikipedia.org/wiki/Object_composition), or [aggregation](http://en.wikipedia.org/wiki/Object_composition#Aggregation), if you like), while a function call only **refers** to a function ([association](http://en.wikipedia.org/wiki/Association_%28object-oriented_programming%29)).
 
-In C# we have only references, therefore the two roles cannot be distinguished. However, we can still express that they are different by using the `Reference` type (which might have been given the name "*Association*", but that's just a matter of terminology):
+In C# we have references only, therefore the two roles cannot be distinguished. However, we can still express that they are different by using the `Reference` type as in the example above (which might have been given the name *"Association"*, but that's just a matter of terminology):
 
 ```c#
 public class Program
