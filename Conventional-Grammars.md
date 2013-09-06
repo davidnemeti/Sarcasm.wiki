@@ -20,7 +20,7 @@ namespace MyExpression
         {
             // definitions of terminals
 
-            KeyTerm ADD_OP = ToTerm("-");
+            KeyTerm ADD_OP = ToTerm("+");
             KeyTerm SUB_OP = ToTerm("-");
             KeyTerm MUL_OP = ToTerm("*");
             KeyTerm DIV_OP = ToTerm("/");
