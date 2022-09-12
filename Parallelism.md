@@ -13,7 +13,7 @@ Here are the results of unparsing a simple, large test file (30010 lines, 87022 
 
 **[Speedup](http://en.wikipedia.org/wiki/Speedup)** is defined with the following formula:
 
-<img src="http://latex.codecogs.com/gif.latex?S_n = \frac{T_1}{T_n}" border="0"/>
+$S_n = \frac{T_1}{T_n}$
 
 where:
 - *n* is the `DegreeOfParallelism`
