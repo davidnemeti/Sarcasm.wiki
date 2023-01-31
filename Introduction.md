@@ -1,4 +1,4 @@
-Sarcasm (by Dávid Németi) is an SDK (software development kit) for .NET platform based on Irony SDK (by Roman Ivantsov; https://irony.codeplex.com/).
+Sarcasm (by Dávid Németi) is an SDK for .NET platform based on [Irony](https://github.com/IronyProject/Irony) SDK (by Roman Ivantsov).
 
 ## Irony
 Irony provides an easy way to *define grammars* in pure C# (or in any other .NET language) without using a specific grammar meta-language. Rather than generating a specific parser based on a specific grammar, Irony has some kind of *general parser* which can use any grammar defined in Irony, and parse text which is written in the language specified by the grammar. The implementation of *AST building* (abstract syntax tree) can be written in C# (or in any other .NET language) as well.
